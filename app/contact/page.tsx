@@ -1,5 +1,6 @@
 import { constructMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
+import ConsultationForm from "@/components/services/ConsultationForm";
 
 export const metadata = constructMetadata({
   title: "Contact Us - Customer Support & Service Inquiries",
@@ -74,44 +75,7 @@ export default function ContactPage() {
         </div>
 
         {/* Form Card */}
-        <div className="rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm space-y-5">
-          <h2 className="text-xl font-bold text-zinc-900">Send an Inquiry</h2>
-          <form className="space-y-4" method="POST" action="#">
-            <div>
-              <label className="block text-xs font-semibold text-zinc-700 mb-1">Your Full Name</label>
-              <input
-                type="text"
-                required
-                placeholder="John Doe"
-                className="w-full rounded-xl border border-zinc-300 p-2.5 text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-zinc-700 mb-1">Email Address</label>
-              <input
-                type="email"
-                required
-                placeholder="john@example.com"
-                className="w-full rounded-xl border border-zinc-300 p-2.5 text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-zinc-700 mb-1">Message / Requirements</label>
-              <textarea
-                rows={4}
-                required
-                placeholder="Tell us about the service you need..."
-                className="w-full rounded-xl border border-zinc-300 p-2.5 text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition"
-            >
-              Send Message
-            </button>
-          </form>
-        </div>
+        <ConsultationForm />
       </div>
     </div>
   );

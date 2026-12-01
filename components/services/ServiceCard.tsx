@@ -1,0 +1,33 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { HomeService } from "@/lib/serviceCatalog";
+
+export default function ServiceCard({ service }: { service: HomeService }) {
+  return (
+    <article className="min-w-0">
+      <Link
+        href={`/services/${service.id}`}
+        aria-label={`View details for ${service.name}`}
+        className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+      >
+        <div className="relative aspect-[1.15] overflow-hidden rounded-xl bg-zinc-100">
+          <Image
+            src={service.image}
+            alt={service.name}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+            className="object-cover transition duration-300 group-hover:scale-105"
+          />
+        </div>
+        <div className="pt-3">
+          <p className="text-xs font-medium text-blue-700">
+            {service.subcategory}
+          </p>
+          <h3 className="mt-1 text-sm font-bold leading-5 text-zinc-900 transition group-hover:text-blue-700 sm:text-base">
+            {service.name}
+          </h3>
+        </div>
+      </Link>
+    </article>
+  );
+}
