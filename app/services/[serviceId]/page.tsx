@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import ConsultationForm from "@/components/services/ConsultationForm";
 import ServiceCard from "@/components/services/ServiceCard";
 import { serviceCatalog } from "@/lib/serviceCatalog";
+import { serviceSlug } from "@/lib/serviceCategories";
 import { siteConfig } from "@/lib/siteConfig";
 
 function findServiceDetails(serviceId: string) {
@@ -30,7 +31,7 @@ export default function ServiceDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-zinc-600 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-zinc-600 sm:px-6 lg:px-8">
           Loading service details...
         </div>
       }
@@ -63,7 +64,7 @@ async function ServiceDetailContent({
   return (
     <div className="bg-white">
       <section className="bg-gradient-to-b from-blue-50 to-white">
-        <div className="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-12 lg:px-8">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-zinc-500">
               <li>
@@ -81,23 +82,24 @@ async function ServiceDetailContent({
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
+              <li>
+                <Link
+                  href={`/services?category=${category.slug}&subcategory=${serviceSlug(service.subcategory)}`}
+                  className="transition hover:text-blue-700"
+                >
+                  {service.subcategory}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
               <li aria-current="page" className="font-medium text-zinc-700">
                 {service.name}
               </li>
             </ol>
           </nav>
 
-          <div className="mt-8 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
             <div>
-              <div className="flex flex-wrap gap-2">
-                <span className="rounded-full border border-blue-100 bg-white px-3 py-1 text-xs font-semibold text-blue-800">
-                  {category.name}
-                </span>
-                <span className="rounded-full border border-blue-100 bg-white px-3 py-1 text-xs font-semibold text-zinc-600">
-                  {service.subcategory}
-                </span>
-              </div>
-              <h1 className="mt-5 text-3xl font-black tracking-tight text-indigo-950 sm:text-4xl lg:text-5xl">
+              <h1 className="text-3xl font-black tracking-tight text-indigo-950 sm:text-4xl lg:text-5xl">
                 {service.name}
               </h1>
               <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600">
@@ -148,7 +150,7 @@ async function ServiceDetailContent({
 
       <section
         aria-labelledby="consultation-section-heading"
-        className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+        className="mx-auto max-w-7xl px-4 pt-8 pb-4 sm:px-6 sm:pt-12 sm:pb-6 lg:px-8"
       >
         <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <div className="lg:sticky lg:top-40">
@@ -191,7 +193,7 @@ async function ServiceDetailContent({
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
             Getting started
@@ -237,7 +239,7 @@ async function ServiceDetailContent({
       </section>
 
       {relatedServices.length > 0 && (
-        <section className="border-t border-zinc-100 bg-zinc-50/70 py-12 sm:py-16">
+        <section className="border-t border-zinc-100 bg-zinc-50/70 pb-10 pt-6 sm:pb-12 sm:pt-8">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-6 flex items-end justify-between gap-4">
               <div>

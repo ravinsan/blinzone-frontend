@@ -16,7 +16,7 @@ export default function LegalPageLayout({
   return (
     <div className="bg-slate-50/70">
       <header className="border-b border-blue-100 bg-gradient-to-br from-blue-50 via-white to-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-blue-700">
             Blinzone policies
           </p>
@@ -29,7 +29,7 @@ export default function LegalPageLayout({
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8 lg:px-8">
         <aside className="h-fit rounded-2xl border border-blue-100 bg-white p-5 shadow-sm lg:sticky lg:top-40">
           <h2 className="text-sm font-bold text-indigo-950">On this page</h2>
           <nav aria-label={`${title} sections`} className="mt-3">
@@ -48,7 +48,7 @@ export default function LegalPageLayout({
           </nav>
         </aside>
 
-        <article className="min-w-0 space-y-4">{children}</article>
+        <article className="min-w-0 space-y-3">{children}</article>
       </div>
     </div>
   );

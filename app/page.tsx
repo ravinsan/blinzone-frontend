@@ -3,6 +3,7 @@ import Image from "next/image";
 import { constructMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 import ServiceCard from "@/components/services/ServiceCard";
+import RotatingServiceNames from "@/components/home/RotatingServiceNames";
 import { serviceCatalog } from "@/lib/serviceCatalog";
 
 export const metadata = constructMetadata({
@@ -13,6 +14,10 @@ export const metadata = constructMetadata({
 });
 
 export default function Home() {
+  const featuredServiceNames = serviceCatalog
+    .map((category) => category.services[0].name)
+    .slice(0, 5);
+
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -223,6 +228,7 @@ export default function Home() {
               Home services,{" "}
               <span className="text-blue-600">made simple.</span>
             </h1>
+            <RotatingServiceNames services={featuredServiceNames} />
             <p className="mx-auto max-w-3xl text-sm leading-6 text-zinc-600 sm:text-base sm:leading-7">
               From urgent repairs to regular maintenance, find trusted local
               professionals for reliable service right at your doorstep.
@@ -308,7 +314,7 @@ export default function Home() {
 
       <section
         aria-label="Home services by category"
-        className="space-y-12 py-14 sm:space-y-16 sm:py-20"
+        className="space-y-10 pb-8 pt-8 sm:space-y-12 sm:pb-10 sm:pt-10"
       >
         {serviceCatalog.map((category) => (
           <section
@@ -351,7 +357,7 @@ export default function Home() {
 
       <section
         aria-labelledby="popular-categories-heading"
-        className="bg-blue-50/50 py-14 sm:py-16"
+        className="bg-blue-50/50 pb-8 pt-14 sm:pb-10 sm:pt-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -420,9 +426,9 @@ export default function Home() {
       </section>
 
       {/* Feature Highlights Section */}
-      <section className="border-t border-blue-100 bg-white py-20">
+      <section className="border-t border-blue-100 bg-white pb-8 pt-8 sm:pb-10 sm:pt-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900">
               Why Choose Blinzone
             </h2>
@@ -455,7 +461,7 @@ export default function Home() {
 
       <section
         aria-labelledby="working-process-heading"
-        className="bg-blue-800 py-14 sm:py-16"
+        className="bg-blue-800 pb-14 pt-8 sm:pb-16 sm:pt-10"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-9 max-w-2xl text-center sm:mb-12">
@@ -500,8 +506,8 @@ export default function Home() {
       </section>
 
       {/* Simple CTA Banner */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl space-y-5 rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-8 text-center sm:p-14">
+      <section className="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-14 sm:pt-10 lg:px-8">
+        <div className="mx-auto max-w-4xl space-y-4 rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-6 text-center sm:p-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900">
             Have questions or need assistance?
           </h2>
@@ -509,7 +515,7 @@ export default function Home() {
             Our support representatives are standing by to assist with your
             requirements and address any inquiries.
           </p>
-          <div className="pt-2">
+          <div className="pt-1">
             <Link
               href="/contact"
               className="inline-flex rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"

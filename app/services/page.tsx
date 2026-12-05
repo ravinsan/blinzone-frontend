@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ServiceCard from "@/components/services/ServiceCard";
@@ -14,19 +13,19 @@ function firstParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
-async function ServicesContent({
+function ServicesContent({
   searchParams,
 }: {
-  searchParams: Promise<ServicesSearchParams>;
+  searchParams: ServicesSearchParams;
 }) {
-  const params = await searchParams;
+  const params = searchParams;
   const category = serviceCatalog.find(
     (item) => item.slug === firstParam(params.category),
   );
 
   if (!category) {
     return (
-      <section className="mt-8">
+      <section className="mt-6">
         <div className="mb-6">
           <h2 className="text-xl font-bold text-indigo-950 sm:text-2xl">
             Choose a category to get started
@@ -96,7 +95,7 @@ async function ServicesContent({
   );
   if (subcategorySlug && !selectedSubcategory) {
     return (
-      <div className="mt-8 rounded-xl bg-zinc-50 p-5">
+      <div className="mt-6 rounded-xl bg-zinc-50 p-5">
         <p className="text-sm text-zinc-600">
           That subcategory is not available.
         </p>
@@ -117,7 +116,7 @@ async function ServicesContent({
     : category.services;
 
   return (
-    <section className="mt-8">
+    <section className="mt-6">
       <div className="rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 to-white p-5 sm:p-7">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
           {category.name}
@@ -194,30 +193,38 @@ async function ServicesContent({
   );
 }
 
-export default function ServicesPage({
+export default async function ServicesPage({
   searchParams,
 }: {
   searchParams: Promise<ServicesSearchParams>;
 }) {
+  const params = await searchParams;
+  const category = serviceCatalog.find(
+    (item) => item.slug === firstParam(params.category),
+  );
+
   return (
     <div className="bg-gradient-to-b from-blue-50/60 via-white to-white">
-      <section className="mx-auto min-h-[60vh] max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-blue-700">
-          Blinzone Services
-        </p>
-        <h1 className="mt-3 text-3xl font-black tracking-tight text-indigo-950 sm:text-4xl">
-          Home services, made simple
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 sm:text-base">
-          Explore service categories and choose the help that fits your home.
-        </p>
-        <Suspense
-          fallback={
-            <p className="mt-8 text-sm text-zinc-600">Loading services…</p>
-          }
-        >
-          <ServicesContent searchParams={searchParams} />
-        </Suspense>
+      <section className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-12 lg:px-8">
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm">
+          <ol className="flex items-center gap-2">
+            <li>
+              <Link
+                href="/"
+                className="text-zinc-500 transition hover:text-blue-700"
+              >
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true" className="text-zinc-400">
+              /
+            </li>
+            <li aria-current="page" className="font-semibold text-indigo-950">
+              {category?.name ?? "Services"}
+            </li>
+          </ol>
+        </nav>
+        <ServicesContent searchParams={params} />
       </section>
     </div>
   );

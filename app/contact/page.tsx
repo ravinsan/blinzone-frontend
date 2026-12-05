@@ -25,7 +25,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8 space-y-12">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 pb-12 pt-8 sm:px-6 sm:pb-14 sm:pt-10 lg:px-8">
       {/* Schema Injection */}
       <script
         type="application/ld+json"

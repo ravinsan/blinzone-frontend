@@ -22,7 +22,7 @@ export default function PrivacyPage() {
     >
       <section
         id="information"
-        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm sm:p-7"
+        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
           1. Information We Collect
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
 
       <section
         id="use"
-        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm sm:p-7"
+        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
           2. How We Use Your Data
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
 
       <section
         id="sharing"
-        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm sm:p-7"
+        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
           3. Data Sharing & Security
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
 
       <section
         id="rights"
-        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm sm:p-7"
+        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
           4. Your Rights & Choices

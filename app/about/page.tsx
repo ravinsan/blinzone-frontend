@@ -30,7 +30,7 @@ export default function AboutPage() {
       />
 
       <section className="border-b border-blue-100 bg-gradient-to-br from-blue-50 via-white to-white">
-        <div className="mx-auto max-w-5xl px-4 py-14 text-center sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-5xl px-4 py-8 text-center sm:px-6 sm:py-12 lg:px-8">
           <span className="inline-flex rounded-full border border-blue-100 bg-white px-3 py-1 text-xs font-semibold text-blue-700 shadow-sm">
             Our Story
           </span>
@@ -45,8 +45,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
           <article className="rounded-3xl bg-blue-800 p-7 text-white shadow-lg shadow-blue-950/10 sm:p-9">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-200">
               Our Mission
@@ -112,7 +112,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-blue-100 bg-blue-50/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-blue-100 bg-blue-50/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <h2 className="text-lg font-bold text-indigo-950">
               Have questions about Blinzone?

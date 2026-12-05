@@ -5,7 +5,7 @@ export const siteConfig = {
   ogImage: "https://blinzone.com/og.jpg",
   contact: {
     email: "support@blinzone.com",
-    phone: "+91 98765 43210",
+    phone: "+91 87509 86907",
     address: "Tech Hub, City Center, India",
   },
   links: {

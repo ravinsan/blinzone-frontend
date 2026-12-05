@@ -23,7 +23,7 @@ export default function TermsPage() {
     >
       <section
         id="acceptance"
-        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm sm:p-7"
+        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
           1. Acceptance of Terms
@@ -37,7 +37,7 @@ export default function TermsPage() {
 
       <section
         id="marketplace"
-        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm sm:p-7"
+        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
           2. Marketplace & Booking Services
@@ -53,7 +53,7 @@ export default function TermsPage() {
 
       <section
         id="pricing"
-        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm sm:p-7"
+        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
           3. Pricing, Billing & Payment
@@ -70,7 +70,7 @@ export default function TermsPage() {
 
       <section
         id="cancellations"
-        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm sm:p-7"
+        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
           4. Cancellations & Rescheduling
@@ -84,7 +84,7 @@ export default function TermsPage() {
 
       <section
         id="liability"
-        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-5 shadow-sm sm:p-7"
+        className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
           5. Limitation of Liability
