@@ -4,23 +4,58 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ConsultationForm from "@/components/services/ConsultationForm";
 import ServiceCard from "@/components/services/ServiceCard";
-import { serviceCatalog } from "@/lib/serviceCatalog";
+import { getFrontendCategories } from "@/lib/frontendCategories";
+import { serviceCatalog, type HomeService } from "@/lib/serviceCatalog";
 import { serviceSlug } from "@/lib/serviceCategories";
 import { siteConfig } from "@/lib/siteConfig";
 
-function findServiceDetails(serviceId: string) {
+type ServiceDetails = {
+  category: {
+    name: string;
+    slug: string;
+    services: HomeService[];
+  };
+  service: HomeService & {
+    description?: string;
+    subcategorySlug?: string;
+  };
+};
+
+async function findServiceDetails(
+  serviceSlugOrId: string,
+): Promise<ServiceDetails | null> {
   const category = serviceCatalog.find((item) =>
-    item.services.some((service) => service.id === serviceId),
+    item.services.some((service) => service.id === serviceSlugOrId),
   );
-  const service = category?.services.find((item) => item.id === serviceId);
-
-  return category && service ? { category, service } : null;
-}
-
-export function generateStaticParams() {
-  return serviceCatalog.flatMap((category) =>
-    category.services.map((service) => ({ serviceId: service.id })),
+  const legacyService = category?.services.find(
+    (item) => item.id === serviceSlugOrId,
   );
+
+  if (category && legacyService) {
+    return {
+      category: {
+        name: category.name,
+        slug: category.slug,
+        services: category.services,
+      },
+      service: legacyService,
+    };
+  }
+
+  const categories = await getFrontendCategories();
+  const apiCategory = categories.find((item) =>
+    item.services.some((service) => service.slug === serviceSlugOrId),
+  );
+  const service = apiCategory?.services.find(
+    (item) => item.slug === serviceSlugOrId,
+  );
+
+  return apiCategory && service
+    ? {
+        category: apiCategory,
+        service,
+      }
+    : null;
 }
 
 export default function ServiceDetailPage({
@@ -47,7 +82,7 @@ async function ServiceDetailContent({
   params: Promise<{ serviceId: string }>;
 }) {
   const { serviceId } = await params;
-  const details = findServiceDetails(serviceId);
+  const details = await findServiceDetails(serviceId);
 
   if (!details) {
     notFound();
@@ -84,7 +119,7 @@ async function ServiceDetailContent({
               <li aria-hidden="true">/</li>
               <li>
                 <Link
-                  href={`/services?category=${category.slug}&subcategory=${serviceSlug(service.subcategory)}`}
+                  href={`/services?category=${category.slug}&subcategory=${service.subcategorySlug || serviceSlug(service.subcategory)}`}
                   className="transition hover:text-blue-700"
                 >
                   {service.subcategory}
@@ -103,8 +138,8 @@ async function ServiceDetailContent({
                 {service.name}
               </h1>
               <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600">
-                Need help with {service.name.toLowerCase()}? Tell our team what
-                you need, and we&apos;ll guide you through the next steps.
+                {service.description ||
+                  `Need help with ${service.name.toLowerCase()}? Tell our team what you need, and we&apos;ll guide you through the next steps.`}
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">
@@ -122,15 +157,18 @@ async function ServiceDetailContent({
               </p>
             </div>
 
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-zinc-200 shadow-xl shadow-blue-950/10">
-              <Image
-                src={service.image}
-                alt={service.name}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-gradient-to-br from-blue-100 to-indigo-200 shadow-xl shadow-blue-950/10">
+              {service.image && (
+                <Image
+                  src={service.image}
+                  alt={service.name}
+                  fill
+                  priority
+                  unoptimized
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              )}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-indigo-950/55 via-transparent to-transparent"

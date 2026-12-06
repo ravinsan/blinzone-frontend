@@ -18,6 +18,19 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Frontend API
+
+Service categories and services load from the Laravel frontend API. Add these
+server-only values to `.env.local` (do not expose or commit the API token):
+
+```env
+API_BASE_URL=http://localhost:8000
+FRONTEND_API_TOKEN=your-frontend-api-token
+```
+
+`API_BASE_URL` can also include `/api`. The frontend appends
+`/api/frontend/categories` to it.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

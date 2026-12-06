@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { constructMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 import ConsultationForm from "@/components/services/ConsultationForm";
+import { getFrontendCategories } from "@/lib/frontendCategories";
 
 export const metadata = constructMetadata({
   title: "Contact Us - Customer Support & Service Inquiries",
@@ -75,8 +77,29 @@ export default function ContactPage() {
         </div>
 
         {/* Form Card */}
-        <ConsultationForm />
+        <Suspense
+          fallback={
+            <div className="rounded-2xl border border-blue-100 bg-white p-7 text-sm text-zinc-600">
+              Loading enquiry form...
+            </div>
+          }
+        >
+          <ContactEnquiryForm />
+        </Suspense>
       </div>
     </div>
   );
+}
+
+async function ContactEnquiryForm() {
+  const categories = await getFrontendCategories();
+  const services = categories.flatMap((category) =>
+    category.services.map((service) => ({
+      id: service.id,
+      name: service.name,
+      categoryName: category.name,
+    })),
+  );
+
+  return <ConsultationForm services={services} />;
 }

@@ -2,9 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { serviceCategories, serviceSlug } from "@/lib/serviceCategories";
+import { serviceSlug } from "@/lib/serviceCategories";
 
 const maximumVisibleCategories = 7;
+
+export type CategoryNavigationItem = {
+  name: string;
+  slug: string;
+  subcategories: Array<{ name: string; slug: string }>;
+};
 
 function Chevron({ className = "" }: { className?: string }) {
   return (
@@ -23,13 +29,17 @@ function Chevron({ className = "" }: { className?: string }) {
   );
 }
 
-export default function CategoryNavigation() {
+export default function CategoryNavigation({
+  categories,
+}: {
+  categories: CategoryNavigationItem[];
+}) {
   const navRef = useRef<HTMLElement>(null);
   const measureRowRef = useRef<HTMLDivElement>(null);
   const categoryMeasureRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const moreMeasureRef = useRef<HTMLSpanElement>(null);
   const [visibleCount, setVisibleCount] = useState(
-    Math.min(maximumVisibleCategories, serviceCategories.length),
+    Math.min(maximumVisibleCategories, categories.length),
   );
   const [openCategory, setOpenCategory] = useState<string | null>(null);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
@@ -44,7 +54,7 @@ export default function CategoryNavigation() {
       const gap = Number.parseFloat(window.getComputedStyle(nav).columnGap) || 0;
       const maximum = Math.min(
         maximumVisibleCategories,
-        serviceCategories.length,
+        categories.length,
       );
       let count = 0;
       let usedWidth = 0;
@@ -53,7 +63,7 @@ export default function CategoryNavigation() {
         const categoryWidth =
           categoryMeasureRefs.current[index]?.getBoundingClientRect().width ?? 0;
         const nextUsedWidth = usedWidth + (count > 0 ? gap : 0) + categoryWidth;
-        const hasMoreCategories = index < serviceCategories.length - 1;
+        const hasMoreCategories = index < categories.length - 1;
         const requiredWidth =
           nextUsedWidth + (hasMoreCategories ? gap + moreWidth : 0);
 
@@ -76,7 +86,7 @@ export default function CategoryNavigation() {
       observer.disconnect();
       window.removeEventListener("resize", updateVisibleCount);
     };
-  }, []);
+  }, [categories]);
 
   useEffect(() => {
     const closeMenusOnOutsideClick = (event: PointerEvent) => {
@@ -107,25 +117,29 @@ export default function CategoryNavigation() {
     };
   }, []);
 
-  const visibleCategories = serviceCategories.slice(0, visibleCount);
-  const moreCategories = serviceCategories.slice(visibleCount);
+  const visibleCategories = categories.slice(0, visibleCount);
+  const moreCategories = categories.slice(visibleCount);
   const closeMenus = () => {
     setOpenCategory(null);
     setIsMoreOpen(false);
     setOpenMoreCategory(null);
   };
-  const subcategoryLinks = (category: (typeof serviceCategories)[number]) =>
-    category.subcategories.map((subcategory) => (
-      <li key={subcategory}>
-        <Link
-          href={`/services?category=${category.slug}&subcategory=${serviceSlug(subcategory)}`}
-          onClick={closeMenus}
-          className="block whitespace-nowrap px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-blue-50 hover:text-blue-700"
-        >
-          {subcategory}
-        </Link>
-      </li>
-    ));
+  const subcategoryLinks = (category: CategoryNavigationItem) =>
+    category.subcategories.map((subcategory) => {
+      const slug = subcategory.slug || serviceSlug(subcategory.name);
+
+      return (
+        <li key={subcategory.slug || slug}>
+          <Link
+            href={`/services?category=${encodeURIComponent(category.slug)}&subcategory=${encodeURIComponent(slug)}`}
+            onClick={closeMenus}
+            className="block whitespace-nowrap px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-blue-50 hover:text-blue-700"
+          >
+            {subcategory.name}
+          </Link>
+        </li>
+      );
+    });
 
   return (
     <nav
@@ -135,11 +149,11 @@ export default function CategoryNavigation() {
     >
       {visibleCategories.map((category, index) => {
         const menuId = `category-subcategories-${index}`;
-        const isOpen = openCategory === category.name;
+        const isOpen = openCategory === category.slug;
 
         return (
           <div
-            key={category.name}
+            key={category.slug}
             data-category-menu
             className="relative shrink-0"
           >
@@ -148,7 +162,7 @@ export default function CategoryNavigation() {
               aria-expanded={isOpen}
               aria-controls={menuId}
               onClick={() => {
-                setOpenCategory(isOpen ? null : category.name);
+                setOpenCategory(isOpen ? null : category.slug);
                 setIsMoreOpen(false);
                 setOpenMoreCategory(null);
               }}
@@ -191,17 +205,17 @@ export default function CategoryNavigation() {
               className="absolute right-0 top-full z-30 w-64 rounded-lg border border-zinc-200 bg-white py-2 shadow-xl"
             >
               {moreCategories.map((category, index) => {
-                const isOpen = openMoreCategory === category.name;
+                const isOpen = openMoreCategory === category.slug;
                 const menuId = `more-category-subcategories-${index}`;
 
                 return (
-                  <li key={category.name} className="px-2">
+                  <li key={category.slug} className="px-2">
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={menuId}
                       onClick={() =>
-                        setOpenMoreCategory(isOpen ? null : category.name)
+                        setOpenMoreCategory(isOpen ? null : category.slug)
                       }
                       className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-sm font-semibold text-zinc-700 transition hover:bg-blue-50 hover:text-blue-700"
                     >
@@ -229,9 +243,9 @@ export default function CategoryNavigation() {
         aria-hidden="true"
         className="pointer-events-none invisible absolute -left-[9999px] top-0 flex whitespace-nowrap gap-x-5 sm:gap-x-8"
       >
-        {serviceCategories.map((category, index) => (
+        {categories.map((category, index) => (
           <span
-            key={category.name}
+            key={category.slug}
             ref={(element) => {
               categoryMeasureRefs.current[index] = element;
             }}

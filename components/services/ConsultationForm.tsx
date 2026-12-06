@@ -1,49 +1,30 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { serviceCatalog } from "@/lib/serviceCatalog";
+import { useRouter } from "next/navigation";
 
-const citiesByState = {
-  "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Tirupati", "Other"],
-  "Arunachal Pradesh": ["Itanagar", "Naharlagun", "Other"],
-  Assam: ["Guwahati", "Dibrugarh", "Silchar", "Other"],
-  Bihar: ["Patna", "Gaya", "Muzaffarpur", "Other"],
-  Chhattisgarh: ["Raipur", "Bilaspur", "Durg", "Other"],
-  Goa: ["Panaji", "Margao", "Vasco da Gama", "Other"],
-  Gujarat: ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Other"],
-  Haryana: ["Gurugram", "Faridabad", "Panipat", "Other"],
-  "Himachal Pradesh": ["Shimla", "Dharamshala", "Manali", "Other"],
-  Jharkhand: ["Ranchi", "Jamshedpur", "Dhanbad", "Other"],
-  Karnataka: ["Bengaluru", "Mysuru", "Mangaluru", "Hubballi", "Other"],
-  Kerala: ["Kochi", "Thiruvananthapuram", "Kozhikode", "Other"],
-  "Madhya Pradesh": ["Bhopal", "Indore", "Jabalpur", "Other"],
-  Maharashtra: ["Mumbai", "Pune", "Nagpur", "Nashik", "Other"],
-  Manipur: ["Imphal", "Churachandpur", "Thoubal", "Other"],
-  Meghalaya: ["Shillong", "Tura", "Other"],
-  Mizoram: ["Aizawl", "Lunglei", "Other"],
-  Nagaland: ["Kohima", "Dimapur", "Other"],
-  Odisha: ["Bhubaneswar", "Cuttack", "Rourkela", "Other"],
-  Punjab: ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Other"],
-  Rajasthan: ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Other"],
-  Sikkim: ["Gangtok", "Namchi", "Other"],
-  "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Other"],
-  Telangana: ["Hyderabad", "Warangal", "Karimnagar", "Other"],
-  Tripura: ["Agartala", "Other"],
-  "Uttar Pradesh": ["Lucknow", "Kanpur", "Noida", "Ghaziabad", "Other"],
-  Uttarakhand: ["Dehradun", "Haridwar", "Rishikesh", "Other"],
-  "West Bengal": ["Kolkata", "Siliguri", "Asansol", "Durgapur", "Other"],
-  "Andaman and Nicobar Islands": ["Port Blair", "Other"],
-  Chandigarh: ["Chandigarh", "Other"],
-  "Dadra and Nagar Haveli and Daman and Diu": ["Silvassa", "Daman", "Other"],
-  Delhi: ["New Delhi", "Other"],
-  "Jammu and Kashmir": ["Srinagar", "Jammu", "Other"],
-  Ladakh: ["Leh", "Kargil", "Other"],
-  Lakshadweep: ["Kavaratti", "Other"],
-  Puducherry: ["Puducherry", "Karaikal", "Other"],
-} as const;
+type EnquiryServiceOption = {
+  id: string;
+  name: string;
+  categoryName: string;
+};
 
-type IndianState = keyof typeof citiesByState;
-type Feedback = { message: string };
+type ApiListResponse<T> = {
+  success: boolean;
+  message?: string;
+  data: T;
+};
+
+type LocationOption = {
+  id: number;
+  name: string;
+};
+
+type Feedback = {
+  message: string;
+  isError: boolean;
+};
+
 type NumericCaptcha = { left: number; right: number };
 
 function createNumericCaptcha(): NumericCaptcha {
@@ -53,25 +34,110 @@ function createNumericCaptcha(): NumericCaptcha {
   };
 }
 
-function isIndianState(value: string): value is IndianState {
-  return Object.prototype.hasOwnProperty.call(citiesByState, value);
+async function getApiErrorMessage(response: Response) {
+  const result = (await response.json()) as {
+    message?: string;
+    errors?: Record<string, string[]>;
+  };
+  const firstError = Object.values(result.errors ?? {}).flat()[0];
+
+  return firstError || result.message || "The request could not be completed.";
 }
 
 export default function ConsultationForm({
   serviceId,
+  services = [],
 }: {
   serviceId?: string;
+  services?: EnquiryServiceOption[];
 }) {
+  const router = useRouter();
   const [selectedServiceId, setSelectedServiceId] = useState(serviceId ?? "");
-  const [selectedState, setSelectedState] = useState<IndianState | "">("");
-  const [selectedCity, setSelectedCity] = useState("");
-  const [otherCity, setOtherCity] = useState("");
+  const [states, setStates] = useState<LocationOption[]>([]);
+  const [cities, setCities] = useState<LocationOption[]>([]);
+  const [selectedStateId, setSelectedStateId] = useState("");
+  const [selectedCityId, setSelectedCityId] = useState("");
+  const [isLoadingStates, setIsLoadingStates] = useState(true);
+  const [isLoadingCities, setIsLoadingCities] = useState(false);
+  const [locationError, setLocationError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false);
   const [captcha, setCaptcha] = useState<NumericCaptcha | null>(null);
   const [captchaAnswer, setCaptchaAnswer] = useState("");
-  const selectedServiceName = serviceCatalog
-    .flatMap((category) => category.services)
-    .find((service) => service.id === selectedServiceId)?.name;
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadStates() {
+      try {
+        const response = await fetch("/api/frontend/states", {
+          signal: controller.signal,
+        });
+        if (!response.ok) {
+          throw new Error(await getApiErrorMessage(response));
+        }
+
+        const result =
+          (await response.json()) as ApiListResponse<LocationOption[]>;
+        if (result.success !== true || !Array.isArray(result.data)) {
+          throw new Error(result.message || "The states API returned invalid data.");
+        }
+
+        setStates(result.data);
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setLocationError(
+            error instanceof Error ? error.message : "Could not load states.",
+          );
+        }
+      } finally {
+        if (!controller.signal.aborted) setIsLoadingStates(false);
+      }
+    }
+
+    void loadStates();
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (!selectedStateId) return;
+
+    const controller = new AbortController();
+
+    async function loadCities() {
+      setIsLoadingCities(true);
+      setLocationError(null);
+      try {
+        const response = await fetch(
+          `/api/frontend/cities/${encodeURIComponent(selectedStateId)}`,
+          { signal: controller.signal },
+        );
+        if (!response.ok) {
+          throw new Error(await getApiErrorMessage(response));
+        }
+
+        const result =
+          (await response.json()) as ApiListResponse<LocationOption[]>;
+        if (result.success !== true || !Array.isArray(result.data)) {
+          throw new Error(result.message || "The cities API returned invalid data.");
+        }
+
+        setCities(result.data);
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setLocationError(
+            error instanceof Error ? error.message : "Could not load cities.",
+          );
+        }
+      } finally {
+        if (!controller.signal.aborted) setIsLoadingCities(false);
+      }
+    }
+
+    void loadCities();
+    return () => controller.abort();
+  }, [selectedStateId]);
 
   useEffect(() => {
     const timer = window.setTimeout(
@@ -81,23 +147,61 @@ export default function ConsultationForm({
     return () => window.clearTimeout(timer);
   }, []);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!captcha || Number(captchaAnswer) !== captcha.left + captcha.right) {
-      setFeedback({ message: "Please enter the correct numeric captcha answer." });
+      setFeedback({
+        message: "Please enter the correct numeric captcha answer.",
+        isError: true,
+      });
       return;
     }
 
-    setFeedback({
-      message:
-        "This form is a preview and is not connected to receive requests yet. Please contact us by phone or WhatsApp.",
-    });
+    const formData = new FormData(event.currentTarget);
+    const payload = {
+      service_id: Number(selectedServiceId),
+      name: String(formData.get("name") ?? "").trim(),
+      email: String(formData.get("email") ?? "").trim(),
+      phone: String(formData.get("phone") ?? "").trim(),
+      address: String(formData.get("address") ?? "").trim(),
+      state_id: Number(selectedStateId),
+      city_id: Number(selectedCityId),
+      pincode: String(formData.get("pincode") ?? "").trim(),
+      message: String(formData.get("message") ?? "").trim(),
+    };
+
+    setIsSubmitting(true);
+    setFeedback(null);
+    try {
+      const response = await fetch("/api/frontend/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) {
+        throw new Error(await getApiErrorMessage(response));
+      }
+
+      await response.json();
+      setShowSuccessDialog(true);
+    } catch (error) {
+      setFeedback({
+        message:
+          error instanceof Error
+            ? error.message
+            : "Could not submit your enquiry. Please try again.",
+        isError: true,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   const fieldClassName =
     "mt-1.5 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
 
   return (
+    <>
     <form
       onSubmit={handleSubmit}
       className="rounded-2xl border border-blue-100 bg-white p-5 shadow-[0_16px_45px_rgba(30,64,175,0.08)] sm:p-7"
@@ -105,7 +209,7 @@ export default function ConsultationForm({
       <div className="mb-5">
         <h3 className="mt-1 text-xl font-bold text-indigo-950">
           Get Free Consultation
-        </h3>        
+        </h3>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -116,6 +220,7 @@ export default function ConsultationForm({
             name="name"
             autoComplete="name"
             required
+            maxLength={255}
             placeholder="Your full name"
             className={fieldClassName}
           />
@@ -128,6 +233,7 @@ export default function ConsultationForm({
             name="email"
             autoComplete="email"
             required
+            maxLength={255}
             placeholder="you@example.com"
             className={fieldClassName}
           />
@@ -137,7 +243,7 @@ export default function ConsultationForm({
           Mobile number
           <input
             type="tel"
-            name="mobile"
+            name="phone"
             autoComplete="tel"
             inputMode="tel"
             minLength={10}
@@ -149,12 +255,12 @@ export default function ConsultationForm({
         </label>
 
         {serviceId ? (
-          <input type="hidden" name="service" value={serviceId} />
+          <input type="hidden" name="service_id" value={serviceId} />
         ) : (
           <label className="text-sm font-semibold text-zinc-700">
             Service
             <select
-              name="service"
+              name="service_id"
               value={selectedServiceId}
               onChange={(event) =>
                 setSelectedServiceId(event.currentTarget.value)
@@ -163,14 +269,10 @@ export default function ConsultationForm({
               className={fieldClassName}
             >
               <option value="">Select a service</option>
-              {serviceCatalog.map((category) => (
-                <optgroup key={category.slug} label={category.name}>
-                  {category.services.map((service) => (
-                    <option key={service.id} value={service.id}>
-                      {service.name}
-                    </option>
-                  ))}
-                </optgroup>
+              {services.map((service) => (
+                <option key={service.id} value={service.id}>
+                  {service.categoryName} - {service.name}
+                </option>
               ))}
             </select>
           </label>
@@ -179,21 +281,24 @@ export default function ConsultationForm({
         <label className="text-sm font-semibold text-zinc-700">
           State / UT
           <select
-            name="state"
-            value={selectedState}
+            name="state_id"
+            value={selectedStateId}
             onChange={(event) => {
-              const value = event.currentTarget.value;
-              setSelectedState(isIndianState(value) ? value : "");
-              setSelectedCity("");
-              setOtherCity("");
+              setSelectedStateId(event.currentTarget.value);
+              setCities([]);
+              setSelectedCityId("");
+              setIsLoadingCities(false);
             }}
             required
+            disabled={isLoadingStates || states.length === 0}
             className={fieldClassName}
           >
-            <option value="">Select state / UT</option>
-            {Object.keys(citiesByState).map((state) => (
-              <option key={state} value={state}>
-                {state}
+            <option value="">
+              {isLoadingStates ? "Loading states..." : "Select state / UT"}
+            </option>
+            {states.map((state) => (
+              <option key={state.id} value={state.id}>
+                {state.name}
               </option>
             ))}
           </select>
@@ -202,70 +307,57 @@ export default function ConsultationForm({
         <label className="text-sm font-semibold text-zinc-700">
           City
           <select
-            name="city"
-            value={selectedCity}
-            onChange={(event) => {
-              setSelectedCity(event.currentTarget.value);
-              setOtherCity("");
-            }}
+            name="city_id"
+            value={selectedCityId}
+            onChange={(event) => setSelectedCityId(event.currentTarget.value)}
             required
-            disabled={!selectedState}
+            disabled={!selectedStateId || isLoadingCities || cities.length === 0}
             className={fieldClassName}
           >
             <option value="">
-              {selectedState ? "Select city" : "Choose a state first"}
+              {!selectedStateId
+                ? "Choose a state first"
+                : isLoadingCities
+                  ? "Loading cities..."
+                  : "Select city"}
             </option>
-            {selectedState &&
-              citiesByState[selectedState].map((city) => (
-                <option
-                  key={city}
-                  value={city === "Other" ? "other" : city}
-                >
-                  {city === "Other" ? "Other / not listed" : city}
-                </option>
-              ))}
+            {cities.map((city) => (
+              <option key={city.id} value={city.id}>
+                {city.name}
+              </option>
+            ))}
           </select>
         </label>
 
-        {selectedCity === "other" && (
-          <label className="text-sm font-semibold text-zinc-700">
-            Enter your city
-            <input
-              type="text"
-              name="otherCity"
-              value={otherCity}
-              onChange={(event) => setOtherCity(event.currentTarget.value)}
-              required
-              placeholder="Your city"
-              className={fieldClassName}
-            />
-          </label>
-        )}
-
-        <label className="text-sm font-semibold text-zinc-700">
-          Address
+        <label className="text-sm font-semibold text-zinc-700 sm:col-span-2">
+          Service Area Address
           <textarea
             name="address"
             autoComplete="street-address"
             rows={2}
+            maxLength={255}
             required
-            placeholder="House number, street, and locality"
+            placeholder="Enter the service area address"
             className={`${fieldClassName} resize-y`}
           />
         </label>
 
-        <label className="text-sm font-semibold text-zinc-700 sm:col-span-2">
-          Message
-          <textarea
-            name="message"
-            rows={3}
+        <label className="text-sm font-semibold text-zinc-700">
+          Pincode
+          <input
+            type="text"
+            name="pincode"
+            inputMode="numeric"
+            pattern="[0-9]{6}"
+            minLength={6}
+            maxLength={6}
             required
-            placeholder="Tell us what you need help with..."
-            className={`${fieldClassName} resize-y`}
+            placeholder="201006"
+            className={fieldClassName}
           />
         </label>
 
-        <label className="text-sm font-semibold text-zinc-700 sm:col-span-2">
+        <label className="text-sm font-semibold text-zinc-700">
           Captcha: {captcha ? `${captcha.left} + ${captcha.right}` : "Loading"}
           <input
             type="text"
@@ -284,23 +376,94 @@ export default function ConsultationForm({
             className={fieldClassName}
           />
         </label>
+
+        <label className="text-sm font-semibold text-zinc-700 sm:col-span-2">
+          Message
+          <textarea
+            name="message"
+            rows={3}
+            required
+            placeholder="Tell us what you need help with..."
+            className={`${fieldClassName} resize-y`}
+          />
+        </label>
       </div>
+
+      {locationError && (
+        <p role="alert" className="mt-3 text-sm text-red-700">
+          {locationError}
+        </p>
+      )}
 
       <button
         type="submit"
-        className="mt-4 w-full rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        disabled={isSubmitting}
+        className="mt-4 w-full rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        Request free consultation
+        {isSubmitting ? "Submitting enquiry..." : "Request free consultation"}
       </button>
 
       {feedback && (
         <p
-          role="status"
-          className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900"
+          role={feedback.isError ? "alert" : "status"}
+          className={`mt-3 rounded-lg px-3 py-2 text-sm ${
+            feedback.isError
+              ? "bg-red-50 text-red-800"
+              : "bg-emerald-50 text-emerald-800"
+          }`}
         >
           {feedback.message}
         </p>
       )}
     </form>
+    {showSuccessDialog && (
+      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-indigo-950/55 p-4 backdrop-blur-sm">
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="enquiry-success-title"
+          aria-describedby="enquiry-success-message"
+          className="w-full max-w-md rounded-2xl bg-white p-7 text-center shadow-2xl sm:p-9"
+        >
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+            <svg
+              aria-hidden="true"
+              className="h-7 w-7"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path
+                d="m5 12 4 4L19 6"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+          <h2
+            id="enquiry-success-title"
+            className="mt-5 text-2xl font-extrabold text-indigo-950"
+          >
+            Request sent successfully!
+          </h2>
+          <p
+            id="enquiry-success-message"
+            className="mt-2 text-sm leading-6 text-zinc-600"
+          >
+            Thank you for your enquiry. Our team will get in touch with you
+            soon.
+          </p>
+          <button
+            type="button"
+            onClick={() => router.push("/thank-you")}
+            className="mt-6 inline-flex min-w-28 items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    )}
+    </>
   );
 }

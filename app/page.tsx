@@ -505,7 +505,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Simple CTA Banner */}
       <section className="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-14 sm:pt-10 lg:px-8">
         <div className="mx-auto max-w-4xl space-y-4 rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-6 text-center sm:p-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900">

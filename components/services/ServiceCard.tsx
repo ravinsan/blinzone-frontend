@@ -6,18 +6,26 @@ export default function ServiceCard({ service }: { service: HomeService }) {
   return (
     <article className="min-w-0">
       <Link
-        href={`/services/${service.id}`}
+        href={`/services/${service.slug ?? service.id}`}
         aria-label={`View details for ${service.name}`}
         className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
       >
         <div className="relative aspect-[1.15] overflow-hidden rounded-xl bg-zinc-100">
-          <Image
-            src={service.image}
-            alt={service.name}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-            className="object-cover transition duration-300 group-hover:scale-105"
-          />
+          {service.image ? (
+            <Image
+              src={service.image}
+              alt={service.name}
+              fill
+              unoptimized
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+              className="object-cover transition duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="h-full w-full bg-gradient-to-br from-blue-100 to-indigo-100"
+            />
+          )}
         </div>
         <div className="pt-3">
           <p className="text-xs font-medium text-blue-700">

@@ -1,8 +1,13 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import ServiceCard from "@/components/services/ServiceCard";
-import { serviceCatalog } from "@/lib/serviceCatalog";
+import {
+  getFrontendCategories,
+  type FrontendCategory,
+} from "@/lib/frontendCategories";
 import { serviceSlug } from "@/lib/serviceCategories";
 
 type ServicesSearchParams = {
@@ -14,15 +19,53 @@ function firstParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
-function ServicesContent({
+export async function generateMetadata({
   searchParams,
 }: {
+  searchParams: Promise<ServicesSearchParams>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const categorySlug = firstParam(params.category);
+
+  if (!categorySlug) {
+    return {
+      title: "Services | Blinzone",
+      description: "Browse home services and find the right help for your needs.",
+    };
+  }
+
+  const categories = await getFrontendCategories();
+  const category = categories.find((item) => item.slug === categorySlug);
+  if (!category) return { title: "Services | Blinzone" };
+
+  const title =
+    category.seo?.meta_title?.trim() || `${category.name} Services | Blinzone`;
+  const description =
+    category.seo?.meta_description?.trim() ||
+    category.description ||
+    `Browse ${category.name.toLowerCase()} services from Blinzone.`;
+
+  return {
+    title,
+    description,
+    keywords: category.seo?.meta_keyword?.trim() || undefined,
+    openGraph: {
+      title,
+      description,
+      images: category.image ? [category.image] : undefined,
+    },
+  };
+}
+
+function ServicesContent({
+  categories,
+  searchParams,
+}: {
+  categories: FrontendCategory[];
   searchParams: ServicesSearchParams;
 }) {
-  const params = searchParams;
-  const category = serviceCatalog.find(
-    (item) => item.slug === firstParam(params.category),
-  );
+  const categorySlug = firstParam(searchParams.category);
+  const category = categories.find((item) => item.slug === categorySlug);
 
   if (!category) {
     return (
@@ -35,64 +78,75 @@ function ServicesContent({
             Browse home services and find the right help for your needs.
           </p>
         </div>
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-          {serviceCatalog.map((item, index) => (
-            <li key={item.slug}>
-              <Link
-                href={`/services?category=${item.slug}`}
-                className="group relative block aspect-[1.25] overflow-hidden rounded-2xl bg-zinc-200 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                <Image
-                  src={item.services[0].image}
-                  alt=""
-                  fill
-                  loading={index < 4 ? "eager" : "lazy"}
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="object-cover transition duration-300 group-hover:scale-105"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-indigo-950/85 via-indigo-950/15 to-transparent"
-                />
-                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-white sm:p-4">
-                  <span>
-                    <span className="block text-sm font-bold sm:text-base">
-                      {item.name}
-                    </span>
-                    <span className="mt-1 block text-xs text-white/80">
-                      {item.services.length} services
-                    </span>
-                  </span>
+        {categories.length > 0 ? (
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+            {categories.map((item, index) => (
+              <li key={item.id}>
+                <Link
+                  href={`/services?category=${encodeURIComponent(item.slug)}`}
+                  className="group relative block aspect-[1.25] overflow-hidden rounded-2xl bg-gradient-to-br from-blue-100 to-indigo-200 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                >
+                  {item.image && (
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      unoptimized
+                      loading={index < 4 ? "eager" : "lazy"}
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      className="object-cover transition duration-300 group-hover:scale-105"
+                    />
+                  )}
                   <span
                     aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-1"
-                  >
-                    <svg
-                      className="h-4 w-4"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
+                    className="absolute inset-0 bg-gradient-to-t from-indigo-950/85 via-indigo-950/15 to-transparent"
+                  />
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-white sm:p-4">
+                    <span>
+                      <span className="block text-sm font-bold sm:text-base">
+                        {item.name}
+                      </span>
+                      <span className="mt-1 block text-xs text-white/80">
+                        {item.serviceCount}{" "}
+                        {item.serviceCount === 1 ? "service" : "services"}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-1"
                     >
-                      <path
-                        d="M5 12h14m-6-6 6 6-6 6"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                      <svg
+                        className="h-4 w-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                      >
+                        <path
+                          d="M5 12h14m-6-6 6 6-6 6"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
                   </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="rounded-xl bg-zinc-50 p-5 text-sm text-zinc-600">
+            No service categories are available right now.
+          </p>
+        )}
       </section>
     );
   }
 
-  const subcategorySlug = firstParam(params.subcategory)?.trim();
+  const subcategorySlug = firstParam(searchParams.subcategory)?.trim();
   const selectedSubcategory = category.subcategories.find(
-    (subcategory) => serviceSlug(subcategory) === subcategorySlug,
+    (subcategory) =>
+      (subcategory.slug || serviceSlug(subcategory.name)) === subcategorySlug,
   );
   if (subcategorySlug && !selectedSubcategory) {
     return (
@@ -101,7 +155,7 @@ function ServicesContent({
           That subcategory is not available.
         </p>
         <Link
-          href={`/services?category=${category.slug}`}
+          href={`/services?category=${encodeURIComponent(category.slug)}`}
           className="mt-3 inline-flex text-sm font-semibold text-blue-700 hover:text-blue-900"
         >
           View all {category.name} services
@@ -112,7 +166,9 @@ function ServicesContent({
 
   const services = selectedSubcategory
     ? category.services.filter(
-        (service) => service.subcategory === selectedSubcategory,
+        (service) =>
+          service.subcategorySlug ===
+          (selectedSubcategory.slug || serviceSlug(selectedSubcategory.name)),
       )
     : category.services;
 
@@ -134,7 +190,8 @@ function ServicesContent({
           </Link>
         </div>
         <p className="mt-2 text-sm text-zinc-600">
-          Browse services or filter by the type of help you need.
+          {category.description ||
+            `Browse services or filter by the type of ${category.name.toLowerCase()} help you need.`}
         </p>
       </div>
 
@@ -143,7 +200,7 @@ function ServicesContent({
         className="mt-6 flex flex-wrap gap-2"
       >
         <Link
-          href={`/services?category=${category.slug}`}
+          href={`/services?category=${encodeURIComponent(category.slug)}`}
           aria-current={selectedSubcategory ? undefined : "page"}
           className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
             selectedSubcategory
@@ -154,12 +211,13 @@ function ServicesContent({
           All
         </Link>
         {category.subcategories.map((subcategory) => {
-          const isSelected = selectedSubcategory === subcategory;
+          const slug = subcategory.slug || serviceSlug(subcategory.name);
+          const isSelected = selectedSubcategory?.id === subcategory.id;
 
           return (
             <Link
-              key={subcategory}
-              href={`/services?category=${category.slug}&subcategory=${serviceSlug(subcategory)}`}
+              key={subcategory.id}
+              href={`/services?category=${encodeURIComponent(category.slug)}&subcategory=${encodeURIComponent(slug)}`}
               aria-current={isSelected ? "page" : undefined}
               className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
                 isSelected
@@ -167,7 +225,7 @@ function ServicesContent({
                   : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
               }`}
             >
-              {subcategory}
+              {subcategory.name}
             </Link>
           );
         })}
@@ -175,7 +233,7 @@ function ServicesContent({
 
       <p className="mt-6 text-sm text-zinc-500">
         {services.length} {services.length === 1 ? "service" : "services"}
-        {selectedSubcategory ? ` in ${selectedSubcategory}` : ""}
+        {selectedSubcategory ? ` in ${selectedSubcategory.name}` : ""}
       </p>
       {services.length > 0 ? (
         <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">
@@ -200,16 +258,26 @@ export default function ServicesPage({
   searchParams: Promise<ServicesSearchParams>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-zinc-600 sm:px-6 lg:px-8">
-          Loading services...
-        </div>
-      }
-    >
-      <ServicesPageContent searchParams={searchParams} />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <RequestTimeMarker />
+      </Suspense>
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-zinc-600 sm:px-6 lg:px-8">
+            Loading services...
+          </div>
+        }
+      >
+        <ServicesPageContent searchParams={searchParams} />
+      </Suspense>
+    </>
   );
+}
+
+async function RequestTimeMarker() {
+  await connection();
+  return null;
 }
 
 async function ServicesPageContent({
@@ -217,8 +285,12 @@ async function ServicesPageContent({
 }: {
   searchParams: Promise<ServicesSearchParams>;
 }) {
-  const params = await searchParams;
-  const category = serviceCatalog.find(
+  await connection();
+  const [params, categories] = await Promise.all([
+    searchParams,
+    getFrontendCategories(),
+  ]);
+  const category = categories.find(
     (item) => item.slug === firstParam(params.category),
   );
 
@@ -243,7 +315,7 @@ async function ServicesPageContent({
             </li>
           </ol>
         </nav>
-        <ServicesContent searchParams={params} />
+        <ServicesContent categories={categories} searchParams={params} />
       </section>
     </div>
   );

@@ -1,5 +1,9 @@
+import { Suspense } from "react";
 import Link from "next/link";
-import CategoryNavigation from "@/components/layout/CategoryNavigation";
+import CategoryNavigation, {
+  type CategoryNavigationItem,
+} from "@/components/layout/CategoryNavigation";
+import { getFrontendCategories } from "@/lib/frontendCategories";
 import { siteConfig } from "@/lib/siteConfig";
 
 export default function Header() {
@@ -110,7 +114,9 @@ export default function Header() {
       </div>
 
       <div className="mx-auto flex min-h-[58px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <CategoryNavigation />
+        <Suspense fallback={<CategoryNavigation categories={[]} />}>
+          <HeaderCategoryNavigation />
+        </Suspense>
 
         <details className="group relative shrink-0">
           <summary
@@ -156,4 +162,17 @@ export default function Header() {
       </div>
     </header>
   );
+}
+
+async function HeaderCategoryNavigation() {
+  const categories = await getFrontendCategories();
+  const navigationCategories: CategoryNavigationItem[] = categories.map(
+    ({ name, slug, subcategories }) => ({
+      name,
+      slug,
+      subcategories: subcategories.map(({ name, slug }) => ({ name, slug })),
+    }),
+  );
+
+  return <CategoryNavigation categories={navigationCategories} />;
 }

@@ -141,6 +141,7 @@ const imageIdsByCategory: Record<string, number[]> = {
 export type HomeService = ServiceDefinition & {
   id: string;
   image: string;
+  slug?: string;
 };
 
 export const serviceCatalog = serviceCategories.map((category) => ({
