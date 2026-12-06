@@ -1,10 +1,15 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { constructMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 import ServiceCard from "@/components/services/ServiceCard";
 import RotatingServiceNames from "@/components/home/RotatingServiceNames";
-import { serviceCatalog } from "@/lib/serviceCatalog";
+import {
+  getFrontendCategoryNames,
+  getFrontendCategories,
+  getFrontendCategoryWithServices,
+} from "@/lib/frontendCategories";
 
 export const metadata = constructMetadata({
   title: "Blinzone - Professional On-Demand Local Services & Home Maintenance",
@@ -14,10 +19,6 @@ export const metadata = constructMetadata({
 });
 
 export default function Home() {
-  const featuredServiceNames = serviceCatalog
-    .map((category) => category.services[0].name)
-    .slice(0, 5);
-
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -228,7 +229,16 @@ export default function Home() {
               Home services,{" "}
               <span className="text-blue-600">made simple.</span>
             </h1>
-            <RotatingServiceNames services={featuredServiceNames} />
+            <Suspense
+              fallback={
+                <div
+                  aria-hidden="true"
+                  className="h-9 sm:h-12 lg:h-14"
+                />
+              }
+            >
+              <HomeCategoryNames />
+            </Suspense>
             <p className="mx-auto max-w-3xl text-sm leading-6 text-zinc-600 sm:text-base sm:leading-7">
               From urgent repairs to regular maintenance, find trusted local
               professionals for reliable service right at your doorstep.
@@ -316,43 +326,15 @@ export default function Home() {
         aria-label="Home services by category"
         className="space-y-10 pb-8 pt-8 sm:space-y-12 sm:pb-10 sm:pt-10"
       >
-        {serviceCatalog.map((category) => (
-          <section
-            key={category.slug}
-            className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
-          >
-            <div className="mb-5 flex items-end justify-between gap-4">
-              <div>
-                <h2 className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
-                  {category.name}
-                </h2>
-                <p className="mt-1 text-sm text-zinc-500">
-                  Explore trusted {category.name.toLowerCase()} services
-                </p>
-              </div>
-              <Link
-                href={`/services?category=${category.slug}`}
-                aria-label={`See all ${category.name} services`}
-                className="shrink-0 pb-1 text-sm font-semibold text-blue-700 transition hover:text-blue-900 sm:text-base"
-              >
-                See all
-              </Link>
-            </div>
-            <ul
-              aria-label={`${category.name} services`}
-              className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4"
-            >
-              {category.services.map((service) => (
-                <li
-                  key={service.id}
-                  className="w-[calc(50%-8px)] shrink-0 snap-start sm:w-[calc(33.333%-10.67px)] lg:w-[calc(20%-12.8px)]"
-                >
-                  <ServiceCard service={service} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        <Suspense
+          fallback={
+            <p className="mx-auto max-w-7xl px-4 text-sm text-zinc-500 sm:px-6 lg:px-8">
+              Loading home services...
+            </p>
+          }
+        >
+          <HomeServiceCategoryRails />
+        </Suspense>
       </section>
 
       <section
@@ -376,52 +358,15 @@ export default function Home() {
             </p>
           </div>
 
-          <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-            {serviceCatalog.map((category) => (
-              <li key={category.slug}>
-                <Link
-                  href={`/services?category=${category.slug}`}
-                  className="group relative block aspect-[1.35] overflow-hidden rounded-xl border border-white bg-zinc-200 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <Image
-                    src={category.services[0].image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-cover transition duration-300 group-hover:scale-105"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-indigo-950/85 via-indigo-950/15 to-transparent"
-                  />
-                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-left text-white sm:p-4">
-                    <span>
-                      <span className="block text-sm font-bold sm:text-base">
-                        {category.name}
-                      </span>
-                      <span className="mt-1 block text-xs text-white/80">
-                        {category.subcategories.length} service types
-                      </span>
-                    </span>
-                    <svg
-                      aria-hidden="true"
-                      className="mb-1 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                    >
-                      <path
-                        d="M5 12h14m-6-6 6 6-6 6"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Suspense
+            fallback={
+              <p className="mt-8 text-center text-sm text-zinc-500">
+                Loading service categories...
+              </p>
+            }
+          >
+            <HomeCategoryCards />
+          </Suspense>
         </div>
       </section>
 
@@ -525,5 +470,114 @@ export default function Home() {
         </div>
       </section>
     </div>
+  );
+}
+
+async function HomeCategoryNames() {
+  const categoryNames = await getFrontendCategoryNames();
+  return <RotatingServiceNames services={categoryNames} />;
+}
+
+async function HomeCategoryCards() {
+  const categories = await getFrontendCategories();
+
+  return (
+    <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+      {categories.map((category) => (
+        <li key={category.id}>
+          <Link
+            href={`/services?category=${encodeURIComponent(category.slug)}#services-top`}
+            className="group relative block aspect-[1.35] overflow-hidden rounded-xl border border-white bg-gradient-to-br from-blue-100 to-indigo-200 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+          >
+            {category.image && (
+              <Image
+                src={category.image}
+                alt=""
+                fill
+                unoptimized
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className="object-cover transition duration-300 group-hover:scale-105"
+              />
+            )}
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-indigo-950/85 via-indigo-950/15 to-transparent"
+            />
+            <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 text-left text-white sm:p-4">
+              <span>
+                <span className="block text-sm font-bold sm:text-base">
+                  {category.name}
+                </span>
+                <span className="mt-1 block text-xs text-white/80">
+                  {category.serviceCount}{" "}
+                  {category.serviceCount === 1 ? "service" : "services"}
+                </span>
+              </span>
+              <svg
+                aria-hidden="true"
+                className="mb-1 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+              >
+                <path
+                  d="M5 12h14m-6-6 6 6-6 6"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+async function HomeServiceCategoryRails() {
+  const categories = await getFrontendCategoryWithServices();
+
+  return (
+    <>
+      {categories.map((category) => (
+        <section
+          key={category.id}
+          className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"
+        >
+          <div className="mb-5 flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
+                {category.name}
+              </h2>
+              <p className="mt-1 text-sm text-zinc-500">
+                {category.description ||
+                  `Explore trusted ${category.name.toLowerCase()} services`}
+              </p>
+            </div>
+            <Link
+              href={`/services?category=${encodeURIComponent(category.slug)}#services-top`}
+              aria-label={`See all ${category.name} services`}
+              className="shrink-0 pb-1 text-sm font-semibold text-blue-700 transition hover:text-blue-900 sm:text-base"
+            >
+              See all
+            </Link>
+          </div>
+          <ul
+            aria-label={`${category.name} services`}
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4"
+          >
+            {category.services.map((service) => (
+              <li
+                key={service.id}
+                className="w-[calc(50%-8px)] shrink-0 snap-start sm:w-[calc(33.333%-10.67px)] lg:w-[calc(20%-12.8px)]"
+              >
+                <ServiceCard service={service} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </>
   );
 }

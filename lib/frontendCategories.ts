@@ -11,11 +11,13 @@ type ApiEnvelope<T> = {
   data: T;
 };
 
-type ApiSeo = {
+export type FrontendSeoMetadata = {
   meta_title?: string | null;
   meta_keyword?: string | null;
   meta_description?: string | null;
 };
+
+type ApiSeo = FrontendSeoMetadata;
 
 type ApiSubcategory = {
   id: number | string;
@@ -33,6 +35,7 @@ type ApiService = {
   short_description?: string | null;
   description?: string | null;
   subcategory_id?: number | string | null;
+  seo?: ApiSeo | null;
   subcategory?: {
     id?: number | string;
     name: string;
@@ -50,6 +53,25 @@ type ApiCategory = {
   subcategory?: ApiSubcategory[] | null;
   services?: ApiService[] | null;
   seo?: ApiSeo | null;
+};
+
+type ApiHomeService = {
+  name: string;
+  slug: string;
+  image?: string | null;
+  subcategory?: {
+    name: string;
+    slug?: string | null;
+  } | null;
+};
+
+type ApiHomeCategory = Pick<ApiCategory, "id" | "name" | "slug" | "image"> & {
+  services?: ApiHomeService[] | null;
+};
+
+type ApiCategoryName = {
+  id: number | string;
+  name: string;
 };
 
 export type FrontendService = HomeService & {
@@ -70,6 +92,28 @@ export type FrontendCategory = {
   subcategories: ApiSubcategory[];
   services: FrontendService[];
 };
+
+export async function getFrontendCategoryNames(): Promise<string[]> {
+  const response = await fetchFrontendApi("/frontend/category-name-list");
+
+  if (!response.ok) {
+    throw new Error(
+      `Could not load service category names (${response.status} ${response.statusText}).`,
+    );
+  }
+
+  const payload = (await response.json()) as ApiEnvelope<ApiCategoryName[]>;
+  if (payload.status !== true || !Array.isArray(payload.data)) {
+    throw new Error(
+      payload.message ||
+        "The category-name-list API returned an invalid response.",
+    );
+  }
+
+  return payload.data
+    .map((category) => category.name.trim())
+    .filter((name) => name.length > 0);
+}
 
 function resolveImageUrl(path?: string | null): string | null {
   const trimmedPath = path?.trim();
@@ -162,4 +206,93 @@ export async function getFrontendCategories(): Promise<FrontendCategory[]> {
       services: normalizedServices,
     };
   });
+}
+
+export async function getFrontendCategoryWithServices(): Promise<
+  FrontendCategory[]
+> {
+  const [response, categories] = await Promise.all([
+    fetchFrontendApi("/frontend/category-with-services"),
+    getFrontendCategories(),
+  ]);
+
+  if (!response.ok) {
+    throw new Error(
+      `Could not load home service categories (${response.status} ${response.statusText}).`,
+    );
+  }
+
+  const payload = (await response.json()) as ApiEnvelope<ApiHomeCategory[]>;
+  if (payload.status !== true || !Array.isArray(payload.data)) {
+    throw new Error(
+      payload.message ||
+        "The category-with-services API returned an invalid response.",
+    );
+  }
+
+  const servicesBySlug = new Map<string, FrontendService>();
+  const categoriesBySlug = new Map<string, FrontendCategory>();
+  for (const category of categories) {
+    categoriesBySlug.set(category.slug, category);
+    for (const service of category.services) {
+      servicesBySlug.set(service.slug, service);
+    }
+  }
+
+  return payload.data.map((category) => {
+    const categoryImage = resolveImageUrl(category.image);
+    const services = (category.services ?? []).map((service) => {
+      const details = servicesBySlug.get(service.slug);
+      const subcategory = service.subcategory?.name || details?.subcategory || "";
+
+      return {
+        id: details?.id ?? `${category.slug}-${service.slug}`,
+        slug: service.slug,
+        name: service.name,
+        subcategory,
+        subcategorySlug:
+          service.subcategory?.slug || details?.subcategorySlug || "",
+        image:
+          resolveImageUrl(service.image) ?? details?.image ?? categoryImage ?? "",
+        shortDescription: details?.shortDescription ?? "",
+        description: details?.description ?? "",
+      };
+    });
+
+    return {
+      id: String(category.id),
+      name: category.name,
+      slug: category.slug,
+      image: categoryImage,
+      description: categoriesBySlug.get(category.slug)?.description ?? "",
+      serviceCount: services.length,
+      seo: null,
+      subcategories: [],
+      services,
+    };
+  });
+}
+
+export async function getFrontendServiceSeo(
+  serviceSlug: string,
+): Promise<FrontendSeoMetadata | null> {
+  const response = await fetchFrontendApi(
+    `/frontend/services/${encodeURIComponent(serviceSlug)}`,
+  );
+  if (response.status === 404) return null;
+
+  if (!response.ok) {
+    throw new Error(
+      `Could not load service SEO (${response.status} ${response.statusText}).`,
+    );
+  }
+
+  const payload = (await response.json()) as ApiEnvelope<ApiService>;
+  if (payload.status !== true || !payload.data) {
+    throw new Error(
+      payload.message || "The service API returned an invalid response.",
+    );
+  }
+
+  return payload.data.seo ?? null;
 }

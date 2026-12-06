@@ -1,10 +1,15 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import ConsultationForm from "@/components/services/ConsultationForm";
 import ServiceCard from "@/components/services/ServiceCard";
-import { getFrontendCategories } from "@/lib/frontendCategories";
+import {
+  getFrontendCategories,
+  getFrontendServiceSeo,
+} from "@/lib/frontendCategories";
 import { serviceCatalog, type HomeService } from "@/lib/serviceCatalog";
 import { serviceSlug } from "@/lib/serviceCategories";
 import { siteConfig } from "@/lib/siteConfig";
@@ -20,6 +25,76 @@ type ServiceDetails = {
     subcategorySlug?: string;
   };
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ serviceId: string }>;
+}): Promise<Metadata> {
+  const { serviceId } = await params;
+  const staticCategory = serviceCatalog.find((item) =>
+    item.services.some((service) => service.id === serviceId),
+  );
+  const staticService = staticCategory?.services.find(
+    (service) => service.id === serviceId,
+  );
+
+  if (staticCategory && staticService) {
+    return {
+      title: `${staticService.name} | ${staticCategory.name} Services | Blinzone`,
+      description: `Learn about ${staticService.name} from Blinzone.`,
+      keywords: [
+        staticService.name,
+        staticCategory.name,
+        staticService.subcategory,
+        "local services",
+        "Blinzone",
+      ].join(", "),
+    };
+  }
+
+  const [categories, seo] = await Promise.all([
+    getFrontendCategories(),
+    getFrontendServiceSeo(serviceId),
+  ]);
+  const category = categories.find((item) =>
+    item.services.some((service) => service.slug === serviceId),
+  );
+  const service = category?.services.find((item) => item.slug === serviceId);
+
+  if (!category || !service) {
+    return { title: "Service Not Found | Blinzone" };
+  }
+
+  const title =
+    seo?.meta_title?.trim() ||
+    `${service.name} | ${category.name} Services | Blinzone`;
+  const description =
+    seo?.meta_description?.trim() ||
+    `Find ${service.name} in ${category.name} with Blinzone. Explore service details and connect with local vendors for your needs.`;
+  const keywords =
+    seo?.meta_keyword?.trim() ||
+    [
+      service.name,
+      category.name,
+      service.subcategory,
+      "local services",
+      "Blinzone",
+    ]
+      .filter(Boolean)
+      .join(", ");
+
+  return {
+    title,
+    description,
+    keywords,
+    openGraph: {
+      title,
+      description,
+      images: service.image ? [service.image] : undefined,
+    },
+  };
+}
 
 async function findServiceDetails(
   serviceSlugOrId: string,
@@ -64,16 +139,26 @@ export default function ServiceDetailPage({
   params: Promise<{ serviceId: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-zinc-600 sm:px-6 lg:px-8">
-          Loading service details...
-        </div>
-      }
-    >
-      <ServiceDetailContent params={params} />
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <ServiceMetadataRequestTimeMarker />
+      </Suspense>
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-zinc-600 sm:px-6 lg:px-8">
+            Loading service details...
+          </div>
+        }
+      >
+        <ServiceDetailContent params={params} />
+      </Suspense>
+    </>
   );
+}
+
+async function ServiceMetadataRequestTimeMarker() {
+  await connection();
+  return null;
 }
 
 async function ServiceDetailContent({

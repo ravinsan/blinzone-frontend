@@ -44,11 +44,16 @@ export async function generateMetadata({
     category.seo?.meta_description?.trim() ||
     category.description ||
     `Browse ${category.name.toLowerCase()} services from Blinzone.`;
+  const keywords =
+    category.seo?.meta_keyword?.trim() ||
+    [category.name, `${category.name} services`, "local services", "Blinzone"].join(
+      ", ",
+    );
 
   return {
     title,
     description,
-    keywords: category.seo?.meta_keyword?.trim() || undefined,
+    keywords,
     openGraph: {
       title,
       description,
@@ -258,7 +263,7 @@ export default function ServicesPage({
   searchParams: Promise<ServicesSearchParams>;
 }) {
   return (
-    <>
+    <div id="services-top" className="scroll-mt-36">
       <Suspense fallback={null}>
         <RequestTimeMarker />
       </Suspense>
@@ -271,7 +276,7 @@ export default function ServicesPage({
       >
         <ServicesPageContent searchParams={searchParams} />
       </Suspense>
-    </>
+    </div>
   );
 }
 
