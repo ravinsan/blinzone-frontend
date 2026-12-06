@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ServiceCard from "@/components/services/ServiceCard";
@@ -193,7 +194,25 @@ function ServicesContent({
   );
 }
 
-export default async function ServicesPage({
+export default function ServicesPage({
+  searchParams,
+}: {
+  searchParams: Promise<ServicesSearchParams>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-7xl px-4 py-12 text-sm text-zinc-600 sm:px-6 lg:px-8">
+          Loading services...
+        </div>
+      }
+    >
+      <ServicesPageContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function ServicesPageContent({
   searchParams,
 }: {
   searchParams: Promise<ServicesSearchParams>;

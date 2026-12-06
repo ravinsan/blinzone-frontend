@@ -6,7 +6,7 @@ export const siteConfig = {
   contact: {
     email: "support@blinzone.com",
     phone: "+91 87509 86907",
-    address: "Tech Hub, City Center, India",
+    address: "Greater Noida West, Gautam Budha Nagar, UP - 201009",
   },
   links: {
     twitter: "https://twitter.com/blinzone",

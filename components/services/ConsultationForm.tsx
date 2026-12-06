@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { serviceCatalog } from "@/lib/serviceCatalog";
 
 const citiesByState = {
@@ -44,6 +44,14 @@ const citiesByState = {
 
 type IndianState = keyof typeof citiesByState;
 type Feedback = { message: string };
+type NumericCaptcha = { left: number; right: number };
+
+function createNumericCaptcha(): NumericCaptcha {
+  return {
+    left: Math.floor(Math.random() * 9) + 1,
+    right: Math.floor(Math.random() * 9) + 1,
+  };
+}
 
 function isIndianState(value: string): value is IndianState {
   return Object.prototype.hasOwnProperty.call(citiesByState, value);
@@ -59,12 +67,27 @@ export default function ConsultationForm({
   const [selectedCity, setSelectedCity] = useState("");
   const [otherCity, setOtherCity] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [captcha, setCaptcha] = useState<NumericCaptcha | null>(null);
+  const [captchaAnswer, setCaptchaAnswer] = useState("");
   const selectedServiceName = serviceCatalog
     .flatMap((category) => category.services)
     .find((service) => service.id === selectedServiceId)?.name;
 
+  useEffect(() => {
+    const timer = window.setTimeout(
+      () => setCaptcha(createNumericCaptcha()),
+      0,
+    );
+    return () => window.clearTimeout(timer);
+  }, []);
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!captcha || Number(captchaAnswer) !== captcha.left + captcha.right) {
+      setFeedback({ message: "Please enter the correct numeric captcha answer." });
+      return;
+    }
+
     setFeedback({
       message:
         "This form is a preview and is not connected to receive requests yet. Please contact us by phone or WhatsApp.",
@@ -80,17 +103,9 @@ export default function ConsultationForm({
       className="rounded-2xl border border-blue-100 bg-white p-5 shadow-[0_16px_45px_rgba(30,64,175,0.08)] sm:p-7"
     >
       <div className="mb-5">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
-          Consultation request
-        </p>
         <h3 className="mt-1 text-xl font-bold text-indigo-950">
           Get Free Consultation
-        </h3>
-        <p className="mt-1 text-sm text-zinc-500">
-          {selectedServiceName
-            ? `For ${selectedServiceName}. Share your details and location to get started.`
-            : "Choose a service and share your details to get started."}
-        </p>
+        </h3>        
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -133,27 +148,33 @@ export default function ConsultationForm({
           />
         </label>
 
-        <label className="text-sm font-semibold text-zinc-700">
-          Service
-          <select
-            name="service"
-            value={selectedServiceId}
-            onChange={(event) => setSelectedServiceId(event.currentTarget.value)}
-            required
-            className={fieldClassName}
-          >
-            <option value="">Select a service</option>
-            {serviceCatalog.map((category) => (
-              <optgroup key={category.slug} label={category.name}>
-                {category.services.map((service) => (
-                  <option key={service.id} value={service.id}>
-                    {service.name}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
+        {serviceId ? (
+          <input type="hidden" name="service" value={serviceId} />
+        ) : (
+          <label className="text-sm font-semibold text-zinc-700">
+            Service
+            <select
+              name="service"
+              value={selectedServiceId}
+              onChange={(event) =>
+                setSelectedServiceId(event.currentTarget.value)
+              }
+              required
+              className={fieldClassName}
+            >
+              <option value="">Select a service</option>
+              {serviceCatalog.map((category) => (
+                <optgroup key={category.slug} label={category.name}>
+                  {category.services.map((service) => (
+                    <option key={service.id} value={service.id}>
+                      {service.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+        )}
 
         <label className="text-sm font-semibold text-zinc-700">
           State / UT
@@ -221,6 +242,18 @@ export default function ConsultationForm({
           </label>
         )}
 
+        <label className="text-sm font-semibold text-zinc-700">
+          Address
+          <textarea
+            name="address"
+            autoComplete="street-address"
+            rows={2}
+            required
+            placeholder="House number, street, and locality"
+            className={`${fieldClassName} resize-y`}
+          />
+        </label>
+
         <label className="text-sm font-semibold text-zinc-700 sm:col-span-2">
           Message
           <textarea
@@ -231,12 +264,27 @@ export default function ConsultationForm({
             className={`${fieldClassName} resize-y`}
           />
         </label>
-      </div>
 
-      <p className="mt-4 text-xs leading-5 text-zinc-500">
-        This is a form preview. Your details are not sent or stored yet. For
-        assistance, contact us by phone or WhatsApp.
-      </p>
+        <label className="text-sm font-semibold text-zinc-700 sm:col-span-2">
+          Captcha: {captcha ? `${captcha.left} + ${captcha.right}` : "Loading"}
+          <input
+            type="text"
+            name="captcha"
+            inputMode="numeric"
+            pattern="[0-9]+"
+            autoComplete="off"
+            required
+            value={captchaAnswer}
+            onChange={(event) =>
+              setCaptchaAnswer(
+                event.currentTarget.value.replace(/\D/g, "").slice(0, 2),
+              )
+            }
+            placeholder="Enter answer"
+            className={fieldClassName}
+          />
+        </label>
+      </div>
 
       <button
         type="submit"

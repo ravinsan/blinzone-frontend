@@ -23,9 +23,6 @@ export default function LegalPageLayout({
           <h1 className="mt-3 text-3xl font-black tracking-tight text-indigo-950 sm:text-4xl">
             {title}
           </h1>
-          <p className="mt-3 text-sm text-zinc-500">
-            Last updated: {lastUpdated}
-          </p>
         </div>
       </header>
 

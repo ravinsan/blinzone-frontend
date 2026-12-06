@@ -62,14 +62,14 @@ export default function ContactPage() {
               </a>
             </div>
             <div>
-              <p className="font-semibold text-zinc-900">Headquarters</p>
+              <p className="font-semibold text-zinc-900">Address</p>
               <p>{siteConfig.contact.address}</p>
             </div>
           </div>
 
           <div className="rounded-2xl bg-white p-5 border border-zinc-200/80 text-xs text-zinc-500 space-y-1">
             <p className="font-bold text-zinc-800">Support Hours:</p>
-            <p>Monday – Sunday: 8:00 AM – 9:00 PM</p>
+            <p>24/7</p>
             <p>Average response time: Under 30 minutes</p>
           </div>
         </div>
