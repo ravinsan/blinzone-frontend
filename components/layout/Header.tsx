@@ -3,7 +3,11 @@ import Link from "next/link";
 import CategoryNavigation, {
   type CategoryNavigationItem,
 } from "@/components/layout/CategoryNavigation";
-import { getFrontendCategories } from "@/lib/frontendCategories";
+import ServiceSearchInput from "@/components/services/ServiceSearchInput";
+import {
+  getFrontendCategories,
+  getFrontendServiceNames,
+} from "@/lib/frontendCategories";
 import { siteConfig } from "@/lib/siteConfig";
 
 export default function Header() {
@@ -138,26 +142,9 @@ export default function Header() {
               />
             </svg>
           </summary>
-          <form
-            action="/search"
-            role="search"
-            className="absolute right-0 top-12 z-20 flex w-[min(34rem,calc(100vw-2rem))] gap-2 rounded-xl border border-zinc-200 bg-white p-3 shadow-xl"
-          >
-            <input
-              type="search"
-              name="q"
-              required
-              placeholder="Search Blinzone"
-              aria-label="Search Blinzone"
-              className="min-w-0 flex-1 rounded-lg border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-            />
-            <button
-              type="submit"
-              className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
-            >
-              Search
-            </button>
-          </form>
+          <Suspense fallback={<HeaderSearchFormFallback />}>
+            <HeaderSearchForm />
+          </Suspense>
         </details>
       </div>
     </header>
@@ -174,5 +161,57 @@ async function HeaderCategoryNavigation() {
     }),
   );
 
-  return <CategoryNavigation categories={navigationCategories} />;
+  return (
+    <CategoryNavigation categories={navigationCategories} />
+  );
+}
+
+function HeaderSearchFormFallback() {
+  return (
+    <form
+      action="/search"
+      role="search"
+      className="absolute right-0 top-12 z-20 flex w-[min(34rem,calc(100vw-2rem))] gap-2 rounded-xl border border-zinc-200 bg-white p-3 shadow-xl"
+    >
+      <input
+        type="search"
+        name="q"
+        required
+        placeholder="Search services"
+        aria-label="Search services"
+        className="min-w-0 flex-1 rounded-lg border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+      />
+      <button
+        type="submit"
+        className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+      >
+        Search
+      </button>
+    </form>
+  );
+}
+
+async function HeaderSearchForm() {
+  const categories = await getFrontendCategories();
+  const serviceNames = getFrontendServiceNames(categories);
+
+  return (
+    <form
+      action="/search"
+      role="search"
+      className="absolute right-0 top-12 z-20 flex w-[min(34rem,calc(100vw-2rem))] gap-2 rounded-xl border border-zinc-200 bg-white p-3 shadow-xl"
+    >
+      <ServiceSearchInput
+        id="header-service-search"
+        serviceNames={serviceNames}
+        className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+      />
+      <button
+        type="submit"
+        className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+      >
+        Search
+      </button>
+    </form>
+  );
 }

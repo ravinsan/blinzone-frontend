@@ -11,6 +11,12 @@ type ApiEnvelope<T> = {
   data: T;
 };
 
+type ApiSearchEnvelope<T> = {
+  success: boolean;
+  message?: string;
+  data: T;
+};
+
 export type FrontendSeoMetadata = {
   meta_title?: string | null;
   meta_keyword?: string | null;
@@ -40,6 +46,15 @@ type ApiService = {
     id?: number | string;
     name: string;
     slug?: string | null;
+  } | null;
+};
+
+type ApiSearchService = Pick<
+  ApiService,
+  "id" | "name" | "slug" | "image" | "subcategory"
+> & {
+  category?: {
+    name?: string;
   } | null;
 };
 
@@ -93,6 +108,21 @@ export type FrontendCategory = {
   services: FrontendService[];
 };
 
+export function getFrontendServiceNames(
+  categories: FrontendCategory[],
+): string[] {
+  const namesByNormalizedValue = new Map<string, string>();
+
+  for (const category of categories) {
+    for (const service of category.services) {
+      const name = service.name.trim();
+      if (name) namesByNormalizedValue.set(name.toLocaleLowerCase(), name);
+    }
+  }
+
+  return Array.from(namesByNormalizedValue.values());
+}
+
 export async function getFrontendCategoryNames(): Promise<string[]> {
   const response = await fetchFrontendApi("/frontend/category-name-list");
 
@@ -125,6 +155,37 @@ function resolveImageUrl(path?: string | null): string | null {
   const cleanPath = trimmedPath.replace(/^\/+/, "").replace(/^storage\//, "");
 
   return `${apiRoot}/storage/${cleanPath}`;
+}
+
+export async function searchFrontendServices(
+  query: string,
+): Promise<HomeService[]> {
+  const searchParams = new URLSearchParams({ query });
+  const response = await fetchFrontendApi(
+    `/frontend/search-services?${searchParams.toString()}`,
+    { method: "GET" },
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      `Could not search services (${response.status} ${response.statusText}).`,
+    );
+  }
+
+  const payload = (await response.json()) as ApiSearchEnvelope<ApiSearchService[]>;
+  if (payload.success !== true || !Array.isArray(payload.data)) {
+    throw new Error(
+      payload.message || "The search-services API returned an invalid response.",
+    );
+  }
+
+  return payload.data.map((service) => ({
+    id: String(service.id),
+    name: service.name,
+    slug: service.slug,
+    subcategory: service.subcategory?.name ?? service.category?.name ?? "",
+    image: resolveImageUrl(service.image) ?? "",
+  }));
 }
 
 export async function getFrontendCategories(): Promise<FrontendCategory[]> {

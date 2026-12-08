@@ -5,7 +5,7 @@ export const siteConfig = {
   ogImage: "https://blinzone.com/og.jpg",
   contact: {
     email: "support@blinzone.com",
-    phone: "+91 87509 86907",
+    phone: "+91 70115 56425",
     address: "Greater Noida West, Gautam Budha Nagar, UP - 201009",
   },
   links: {
