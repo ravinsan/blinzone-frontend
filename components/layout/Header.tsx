@@ -39,6 +39,12 @@ export default function Header() {
           </Link>
 
           <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm sm:text-base">
+            <Link
+              href="/vendor-registration"
+              className="inline-flex items-center justify-center rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              Vendor Registration
+            </Link>
             <a
               href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
               className="inline-flex items-center gap-2 font-medium text-zinc-800 transition hover:text-blue-600"
