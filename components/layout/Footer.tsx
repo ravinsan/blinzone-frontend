@@ -1,8 +1,17 @@
 import Link from "next/link";
-import { serviceCatalog } from "@/lib/serviceCatalog";
 import { siteConfig } from "@/lib/siteConfig";
 
 export default function Footer() {
+  const factoryWorkAreas = [
+    "Factory construction",
+    "Facility setup and fit-out",
+    "Electrical and power systems",
+    "Industrial utilities",
+    "Machinery and equipment",
+    "Repairs and maintenance",
+    "Safety systems",
+    "Facility operations",
+  ];
   const socialLinks = [
     { name: "Facebook", label: "f", href: siteConfig.links.facebook },
     { name: "X", label: "X", href: siteConfig.links.twitter },
@@ -19,10 +28,10 @@ export default function Footer() {
               Here to help
             </p>
             <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">
-              Need help choosing a service?
+              Planning factory construction or facility work?
             </h2>
             <p className="mt-1 text-sm text-blue-100">
-              Talk to our team about what your home needs.
+              Talk to our team about your industrial project requirements.
             </p>
           </div>
           <Link
@@ -72,8 +81,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-blue-100">
-              Find helpful local services for cleaning, repairs, maintenance,
-              and more.
+              Find providers for factory construction, facility setup,
+              equipment installation, and ongoing industrial work.
             </p>
             <div className="mt-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-blue-200">
@@ -135,25 +144,18 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Home service categories">
+          <nav aria-label="Factory and industrial work areas">
             <h3 className="text-sm font-bold text-white">
               <Link
                 href="/services"
                 className="transition hover:underline hover:underline-offset-4 focus-visible:underline focus-visible:underline-offset-4"
               >
-                Service categories
+                Factory work areas
               </Link>
             </h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-blue-100">
-              {serviceCatalog.map((category) => (
-                <li key={category.slug}>
-                  <Link
-                    href={`/services?category=${category.slug}`}
-                    className="transition hover:text-white hover:underline hover:underline-offset-4 focus-visible:text-white focus-visible:underline focus-visible:underline-offset-4"
-                  >
-                    {category.name}
-                  </Link>
-                </li>
+              {factoryWorkAreas.map((area) => (
+                <li key={area}>{area}</li>
               ))}
             </ul>
           </nav>

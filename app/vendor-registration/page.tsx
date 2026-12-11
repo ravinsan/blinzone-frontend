@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import VendorRegistrationForm from "@/components/vendor/VendorRegistrationForm";
 
 export const metadata: Metadata = {
-  title: "Vendor Registration | Blinzone",
+  title: "Industrial Partner Registration | Blinzone",
   description:
-    "Register your business with Blinzone and connect with customers in your area.",
+    "Register your industrial business with Blinzone to connect with factory construction, setup, and facility service projects.",
 };
 
 export default function VendorRegistrationPage() {

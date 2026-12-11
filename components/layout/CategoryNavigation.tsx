@@ -144,7 +144,7 @@ export default function CategoryNavigation({
   return (
     <nav
       ref={navRef}
-      aria-label="Service categories"
+      aria-label="Factory and industrial service categories"
       className="relative flex min-w-0 flex-1 flex-wrap items-center gap-x-5 overflow-visible text-sm font-semibold text-zinc-700 sm:gap-x-8 sm:text-[15px]"
     >
       {visibleCategories.map((category, index) => {

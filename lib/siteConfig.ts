@@ -1,6 +1,7 @@
 export const siteConfig = {
   name: "Blinzone",
-  description: "Find and book top-rated on-demand local services, certified vendors, and verified home repairs.",
+  description:
+    "Find industrial partners for factory construction, facility setup, equipment installation, and ongoing operations with Blinzone.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://blinzone.com",
   ogImage: "https://blinzone.com/og.jpg",
   contact: {
@@ -15,14 +16,14 @@ export const siteConfig = {
     linkedin: "https://linkedin.com/company/blinzone",
   },
   keywords: [
-    "local services",
-    "home repair",
-    "on demand services",
-    "AC repair",
-    "electrician",
-    "cleaning services",
-    "plumber",
-    "certified vendors",
+    "factory construction",
+    "factory setup",
+    "industrial services",
+    "factory maintenance",
+    "industrial contractors",
+    "equipment installation",
+    "facility operations",
+    "industrial vendors",
     "blinzone",
   ],
 };

@@ -182,15 +182,15 @@ export default function VendorRegistrationForm() {
           <div className="mx-auto mb-9 max-w-2xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-blue-700 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              Partner with Blinzone
+              Industrial Partner Registration
             </span>
             <h1 className="mt-5 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">
-              Grow your business
-              <span className="block text-blue-700">with Blinzone</span>
+              Bring your expertise
+              <span className="block text-blue-700">to factory projects</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
-              Tell us about your business and our team will help you get started
-              as a Blinzone vendor.
+              Register your industrial business to connect with companies
+              planning factory construction, setup, and ongoing facility work.
             </p>
           </div>
 
@@ -285,10 +285,10 @@ export default function VendorRegistrationForm() {
 
                 <div className="sm:col-span-2">
                   <h3 className="text-base font-bold text-slate-900">
-                    Business address
+                    Business / service address
                   </h3>
                   <p className="mt-1 text-xs text-slate-500">
-                    Enter the address where your business operates.
+                    Enter the location where your business or team operates.
                   </p>
                 </div>
 
@@ -398,11 +398,11 @@ export default function VendorRegistrationForm() {
                 </label>
 
                 <label className="text-sm font-semibold text-slate-700 sm:col-span-2">
-                  Business description
+                  Industrial services and capabilities
                   <textarea
                     name="description"
                     rows={3}
-                    placeholder="Tell us a little about your business"
+                    placeholder="Describe your factory, construction, or industrial services"
                     className={`${fieldClassName} resize-y`}
                   />
                 </label>
@@ -441,7 +441,9 @@ export default function VendorRegistrationForm() {
                 disabled={isSubmitting}
                 className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isSubmitting ? "Submitting registration..." : "Submit registration"}
+                {isSubmitting
+                  ? "Submitting registration..."
+                  : "Register as an industrial partner"}
                 {!isSubmitting && (
                   <svg
                     aria-hidden="true"
@@ -463,20 +465,20 @@ export default function VendorRegistrationForm() {
 
             <aside className="rounded-3xl bg-slate-950 p-6 text-white shadow-xl sm:p-7">
               <span className="inline-flex rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-blue-200">
-                A simple way to get started
+                Work with Blinzone
               </span>
               <h2 className="mt-5 text-2xl font-extrabold leading-tight">
-                Your next customers are closer than you think.
+                Connect with factory project opportunities.
               </h2>
               <p className="mt-3 text-sm leading-6 text-slate-300">
-                Share your business details. Our team will review your
-                registration and contact you shortly.
+                Tell us about your industrial capabilities. Our team will
+                review your registration and contact you about the next steps.
               </p>
               <ul className="mt-7 space-y-4">
                 {[
-                  "Reach more local customers",
-                  "Showcase your offers and services",
-                  "Get support from our team",
+                  "Connect with factory owners and project teams",
+                  "Present your industrial services and capabilities",
+                  "Discuss suitable project opportunities",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm">
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
@@ -500,8 +502,8 @@ export default function VendorRegistrationForm() {
                 ))}
               </ul>
               <div className="mt-8 border-t border-white/10 pt-5 text-xs leading-5 text-slate-400">
-                No setup information needed right now. Just submit your details
-                and we will guide you through the next steps.
+                Register your business to discuss construction, installation,
+                maintenance, and other factory-related work.
               </div>
             </aside>
           </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Thank You | Blinzone",
-  description: "Your request has been received by the Blinzone team.",
+  description: "Your factory project enquiry has been received by Blinzone.",
 };
 
 export default function ThankYouPage() {
@@ -27,14 +27,14 @@ export default function ThankYouPage() {
           </svg>
         </span>
         <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
-          Request received
+          Project enquiry received
         </p>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-indigo-950 sm:text-4xl">
           Thank you for reaching out!
         </h1>
         <p className="mx-auto mt-4 max-w-md text-sm leading-6 text-zinc-600 sm:text-base">
-          Your request has been submitted successfully. Our team will review
-          your details and get in touch with you soon.
+          Your enquiry has been submitted successfully. Our team will review
+          your factory or facility requirements and get in touch with you soon.
         </p>
         <Link
           href="/"

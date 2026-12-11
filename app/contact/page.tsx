@@ -5,8 +5,9 @@ import ConsultationForm from "@/components/services/ConsultationForm";
 import { getFrontendCategories } from "@/lib/frontendCategories";
 
 export const metadata = constructMetadata({
-  title: "Contact Us - Customer Support & Service Inquiries",
-  description: "Get in touch with Blinzone support for service bookings, feedback, partnerships, or general assistance.",
+  title: "Contact Blinzone - Factory Project Enquiries",
+  description:
+    "Contact Blinzone to discuss factory construction, facility setup, industrial service requirements, or provider partnerships.",
   canonical: `${siteConfig.url}/contact`,
 });
 
@@ -15,7 +16,7 @@ export default function ContactPage() {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     name: `Contact ${siteConfig.name}`,
-    description: `Customer service and support for ${siteConfig.name}`,
+    description: `Factory project and industrial service enquiries for ${siteConfig.name}`,
     url: `${siteConfig.url}/contact`,
     mainEntity: {
       "@type": "Organization",
@@ -39,10 +40,10 @@ export default function ContactPage() {
           Get in Touch
         </span>
         <h1 className="text-4xl font-extrabold text-zinc-900 sm:text-5xl">
-          Contact Our Team
+          Discuss Your Factory Project
         </h1>
         <p className="text-sm text-zinc-500 max-w-lg mx-auto">
-          Have a question about a service, need an estimate, or require assistance? We are here to help.
+          Tell us what you are building, installing, or maintaining. Our team can help you discuss the next step.
         </p>
       </div>
 
@@ -70,9 +71,8 @@ export default function ContactPage() {
           </div>
 
           <div className="rounded-2xl bg-white p-5 border border-zinc-200/80 text-xs text-zinc-500 space-y-1">
-            <p className="font-bold text-zinc-800">Support Hours:</p>
-            <p>24/7</p>
-            <p>Average response time: Under 30 minutes</p>
+            <p className="font-bold text-zinc-800">Project enquiries</p>
+            <p>Share your factory or facility requirements with our team.</p>
           </div>
         </div>
 
@@ -80,7 +80,7 @@ export default function ContactPage() {
         <Suspense
           fallback={
             <div className="rounded-2xl border border-blue-100 bg-white p-7 text-sm text-zinc-600">
-              Loading enquiry form...
+              Loading project enquiry form...
             </div>
           }
         >

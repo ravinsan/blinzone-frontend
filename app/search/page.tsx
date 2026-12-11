@@ -42,7 +42,7 @@ async function SearchContent({
       {query ? (
         <section aria-live="polite" className="mt-10">
           <p className="text-sm text-zinc-600">
-            {results.length} {results.length === 1 ? "service" : "services"}{" "}
+            {results.length} {results.length === 1 ? "result" : "results"}{" "}
             found for{" "}
             <span className="font-semibold text-zinc-900">
               &ldquo;{query}&rdquo;
@@ -58,13 +58,13 @@ async function SearchContent({
             </ul>
           ) : (
             <p className="mt-4 rounded-xl bg-zinc-50 p-5 text-sm text-zinc-600">
-              No services found. Try a different service name or search term.
+              No industrial services found. Try another project or service term.
             </p>
           )}
         </section>
       ) : (
         <p className="mt-8 text-sm text-zinc-600">
-          Enter a service name or search term to find services.
+          Search for factory construction, setup, equipment, or facility work.
         </p>
       )}
     </>
@@ -89,7 +89,7 @@ export default function SearchPage({
           id="search-heading"
           className="mt-3 text-3xl font-black tracking-tight text-indigo-950 sm:text-4xl"
         >
-          Search services
+          Search factory and industrial work
         </h1>
         <Suspense
           fallback={

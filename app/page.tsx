@@ -12,9 +12,9 @@ import {
 } from "@/lib/frontendCategories";
 
 export const metadata = constructMetadata({
-  title: "Blinzone - Professional On-Demand Local Services & Home Maintenance",
+  title: "Factory Construction, Setup & Industrial Services",
   description:
-    "Find trusted local technicians, maintenance experts, and home service specialists with upfront pricing and satisfaction guarantee.",
+    "Find industrial partners for building a factory, setting up facilities, installing equipment, and handling ongoing factory work.",
   canonical: siteConfig.url,
 });
 
@@ -42,9 +42,9 @@ export default function Home() {
 
   const highlights = [
     {
-      title: "Verified Specialists",
+      title: "Find the Right Project Partners",
       description:
-        "Background-checked, certified technicians skilled in professional repairs and maintenance.",
+        "Explore industrial contractors and service providers for factory construction, facility setup, installation, and maintenance.",
       icon: (
         <svg
           className="w-6 h-6 text-blue-600"
@@ -62,9 +62,9 @@ export default function Home() {
       ),
     },
     {
-      title: "Upfront Transparent Pricing",
+      title: "Plan Scope and Costs",
       description:
-        "Clear, itemized service quotes with zero hidden charges or unexpected fees.",
+        "Share your project requirements and discuss scope, timelines, and pricing directly with prospective providers.",
       icon: (
         <svg
           className="w-6 h-6 text-blue-600"
@@ -82,9 +82,9 @@ export default function Home() {
       ),
     },
     {
-      title: "Professional Service Partners",
+      title: "Support Across Factory Work",
       description:
-        "Our service professionals are committed to careful work, courteous communication, and respect for your home.",
+        "Find partners for new factory projects as well as equipment, facility, repair, and ongoing operational needs.",
       icon: (
         <svg
           className="w-6 h-6 text-blue-600"
@@ -105,9 +105,9 @@ export default function Home() {
 
   const processSteps = [
     {
-      title: "Choose a Service",
+      title: "Explore Factory Work",
       description:
-        "Browse our categories and find the service that fits your home's needs.",
+        "Browse industrial categories, from factory construction and setup to facility maintenance.",
       icon: (
         <svg
           aria-hidden="true"
@@ -126,9 +126,9 @@ export default function Home() {
       ),
     },
     {
-      title: "Tell Us What You Need",
+      title: "Share Your Project Scope",
       description:
-        "Share a few details so our team understands how we can help.",
+        "Describe your facility, required work, location, and project timeline.",
       icon: (
         <svg
           aria-hidden="true"
@@ -152,9 +152,9 @@ export default function Home() {
       ),
     },
     {
-      title: "Get Clear Guidance",
+      title: "Connect with Providers",
       description:
-        "Our team will help you understand the service and the next steps.",
+        "Discuss technical requirements, estimates, and next steps with suitable providers.",
       icon: (
         <svg
           aria-hidden="true"
@@ -177,9 +177,9 @@ export default function Home() {
       ),
     },
     {
-      title: "Move Forward with Confidence",
+      title: "Plan the Work",
       description:
-        "Get started with clear communication and care for your home.",
+        "Coordinate the agreed scope, schedule, and delivery details with your selected team.",
       icon: (
         <svg
           aria-hidden="true"
@@ -189,7 +189,7 @@ export default function Home() {
           stroke="currentColor"
         >
           <path
-            d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-6h-4v6H4a1 1 0 0 1-1-1V10Z"
+            d="M3 21h18V9l-6 4V9l-6 4V5H5v16m4-8h.01M9 17h.01m5-4h.01m0 4h.01m4-4h.01"
             strokeLinejoin="round"
             strokeWidth={2}
           />
@@ -226,8 +226,8 @@ export default function Home() {
               Welcome to <span className="text-blue-700">Blinzone</span>
             </p>
             <h1 className="text-4xl font-black leading-[1.08] tracking-tight text-indigo-950 sm:text-5xl lg:text-6xl">
-              Home services,{" "}
-              <span className="text-blue-600">made simple.</span>
+              Factory projects,{" "}
+              <span className="text-blue-600">from build to operations.</span>
             </h1>
             <Suspense
               fallback={
@@ -240,18 +240,18 @@ export default function Home() {
               <HomeCategoryNames />
             </Suspense>
             <p className="mx-auto max-w-3xl text-sm leading-6 text-zinc-600 sm:text-base sm:leading-7">
-              From urgent repairs to regular maintenance, find trusted local
-              professionals for reliable service right at your doorstep.
+              From building a new factory to fitting out, maintaining, and
+              operating a facility, find industrial partners for the work you need.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs font-semibold text-blue-950 sm:text-sm">
               <span className="rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 shadow-sm">
-                Verified professionals
+                Industrial project partners
               </span>
               <span className="rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 shadow-sm">
-                Upfront pricing
+                Clear project scope
               </span>
               <span className="rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 shadow-sm">
-                Convenient booking
+                Construction to operations
               </span>
             </div>
             <div className="pt-2">
@@ -259,7 +259,7 @@ export default function Home() {
                 href="/contact"
                 className="inline-flex rounded-md bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-[0_12px_30px_rgba(37,99,235,0.22)] transition hover:bg-blue-700 sm:text-base"
               >
-                Get Started
+                Discuss Your Project
               </Link>
             </div>
           </div>
@@ -276,7 +276,7 @@ export default function Home() {
               id="trust-promise-heading"
               className="text-lg font-extrabold tracking-tight text-indigo-950 sm:text-xl"
             >
-              Your Trust, Our Promise
+              Factory Projects, Coordinated
             </h2>
             <p className="mt-1 text-sm font-medium text-blue-800">
               आपका भरोसा, हमारी जिम्मेदारी
@@ -286,16 +286,16 @@ export default function Home() {
           <ul className="grid gap-2 sm:grid-cols-3 sm:gap-3">
             {[
               {
-                english: "Service with care",
-                hindi: "पूरी देखभाल के साथ सेवा",
+                english: "Work planned around your requirements",
+                hindi: "आपकी ज़रूरतों के अनुसार काम की योजना",
               },
               {
-                english: "Clear communication",
-                hindi: "हर कदम पर साफ़ जानकारी",
+                english: "Clear scope and communication",
+                hindi: "काम और बातचीत में स्पष्टता",
               },
               {
-                english: "Respect for your home",
-                hindi: "आपके घर का पूरा सम्मान",
+                english: "Support from setup to ongoing work",
+                hindi: "सेटअप से नियमित काम तक सहयोग",
               },
             ].map((promise) => (
               <li
@@ -323,13 +323,13 @@ export default function Home() {
       </section>
 
       <section
-        aria-label="Home services by category"
+        aria-label="Factory and industrial services by category"
         className="space-y-10 pb-8 pt-8 sm:space-y-12 sm:pb-10 sm:pt-10"
       >
         <Suspense
           fallback={
             <p className="mx-auto max-w-7xl px-4 text-sm text-zinc-500 sm:px-6 lg:px-8">
-              Loading home services...
+              Loading industrial services...
             </p>
           }
         >
@@ -344,24 +344,24 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-blue-700">
-              Blinzone Services
+              Factory & Industrial Work
             </p>
             <h2
               id="popular-categories-heading"
               className="mt-2 text-2xl font-extrabold tracking-tight text-indigo-950 sm:text-3xl"
             >
-              Explore Home Services by Category
+              Explore Factory Services by Category
             </h2>
             <p className="mt-2 text-sm leading-6 text-zinc-600 sm:text-base">
-              From everyday upkeep to expert repairs, find the right help for
-              your home.
+              Explore providers for factory construction, facility setup,
+              equipment installation, and ongoing industrial work.
             </p>
           </div>
 
           <Suspense
             fallback={
               <p className="mt-8 text-center text-sm text-zinc-500">
-                Loading service categories...
+                Loading factory project categories...
               </p>
             }
           >
@@ -378,8 +378,8 @@ export default function Home() {
               Why Choose Blinzone
             </h2>
             <p className="mt-2 text-sm text-zinc-500">
-              Quality craftsmanship and customer safety are at the core of
-              everything we do.
+              Find project partners for factory development and the work needed
+              to keep industrial facilities operating.
             </p>
           </div>
 
@@ -411,16 +411,17 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-9 max-w-2xl text-center sm:mb-12">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-blue-200">
-              Simple and straightforward
+              From Requirements to Project Plan
             </p>
             <h2
               id="working-process-heading"
               className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
             >
-              Your Home Service, Made Simple
+              A Clearer Way to Plan Factory Work
             </h2>
             <p className="mt-2 text-sm leading-6 text-blue-100 sm:text-base">
-              See how Blinzone helps you find the right support for your home.
+              Share your requirements, connect with providers, and discuss the
+              next steps for your factory project.
             </p>
           </div>
 
@@ -453,11 +454,11 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-14 sm:pt-10 lg:px-8">
         <div className="mx-auto max-w-4xl space-y-4 rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-6 text-center sm:p-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900">
-            Have questions or need assistance?
+            Planning a factory project?
           </h2>
           <p className="text-sm text-zinc-600 max-w-xl mx-auto leading-relaxed">
-            Our support representatives are standing by to assist with your
-            requirements and address any inquiries.
+            Tell us what you are building, installing, or maintaining. Our team
+            can help you discuss the right next step.
           </p>
           <div className="pt-1">
             <Link
@@ -551,8 +552,7 @@ async function HomeServiceCategoryRails() {
                 {category.name}
               </h2>
               <p className="mt-1 text-sm text-zinc-500">
-                {category.description ||
-                  `Explore trusted ${category.name.toLowerCase()} services`}
+                {`Explore ${category.name.toLowerCase()} providers for factory construction, facility setup, and ongoing industrial work.`}
               </p>
             </div>
             <Link
@@ -564,7 +564,7 @@ async function HomeServiceCategoryRails() {
             </Link>
           </div>
           <ul
-            aria-label={`${category.name} services`}
+            aria-label={`${category.name} factory and industrial services`}
             className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4"
           >
             {category.services.map((service) => (

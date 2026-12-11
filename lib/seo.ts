@@ -20,7 +20,9 @@ export function constructMetadata({
   canonical,
   keywords = siteConfig.keywords,
 }: ConstructMetadataParams = {}): Metadata {
-  const fullTitle = title ? `${title} | ${siteConfig.name}` : `${siteConfig.name} - Trusted On-Demand Services & Local Vendors`;
+  const fullTitle = title
+    ? `${title} | ${siteConfig.name}`
+    : `${siteConfig.name} - Factory Construction & Industrial Services`;
 
   return {
     title: fullTitle,

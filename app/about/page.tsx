@@ -3,8 +3,9 @@ import { constructMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 
 export const metadata = constructMetadata({
-  title: "About Us - Who We Are & Our Mission",
-  description: "Learn about Blinzone, our mission to modernize on-demand home services, empower local businesses, and delight homeowners.",
+  title: "About Blinzone - Factory Projects & Industrial Services",
+  description:
+    "Learn how Blinzone helps businesses find partners for factory construction, facility setup, and ongoing industrial work.",
   canonical: `${siteConfig.url}/about`,
 });
 
@@ -35,12 +36,12 @@ export default function AboutPage() {
             Our Story
           </span>
           <h1 className="mx-auto mt-5 max-w-4xl text-3xl font-black tracking-tight text-indigo-950 sm:text-4xl lg:text-5xl">
-            Making Local Services Reliable, Transparent & Fast
+            Connecting Businesses with Factory Project Partners
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-zinc-600 sm:text-lg">
-            Blinzone was created with one simple objective: to eliminate the
-            hassle, unpredictability, and safety concerns of finding skilled
-            service technicians.
+            Blinzone helps businesses find providers for projects across the
+            factory lifecycle, from construction and setup to equipment,
+            maintenance, and ongoing facility work.
           </p>
         </div>
       </section>
@@ -52,13 +53,13 @@ export default function AboutPage() {
               Our Mission
             </p>
             <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">
-              Bringing homes and local professionals closer
+              From factory construction to ongoing operations
             </h2>
             <p className="mt-4 text-sm leading-7 text-blue-50 sm:text-base">
-              We bridge the gap between skilled service professionals and
-              discerning homeowners. By digitizing quoting, booking, quality
-              checks, and warranties, we provide peace of mind to our customers
-              while helping small local businesses thrive.
+              We help businesses discover industrial service providers for
+              factory construction, facility setup, equipment installation,
+              repairs, and maintenance. Blinzone gives project owners and
+              providers a place to share requirements and discuss the work.
             </p>
           </article>
 
@@ -68,7 +69,7 @@ export default function AboutPage() {
                 The Blinzone difference
               </p>
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-indigo-950 sm:text-3xl">
-                Why Customers Trust Blinzone
+                A Practical Way to Find Project Support
               </h2>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
@@ -77,11 +78,11 @@ export default function AboutPage() {
                   01
                 </span>
                 <h3 className="mt-3 font-bold text-zinc-900">
-                  Rigorous Verification
+                  Factory Work Categories
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-zinc-600">
-                  Every technician passes identity verification, criminal
-                  background screening, and skill assessments.
+                  Explore services related to construction, facility setup,
+                  equipment, and ongoing industrial operations.
                 </p>
               </li>
               <li className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
@@ -89,11 +90,11 @@ export default function AboutPage() {
                   02
                 </span>
                 <h3 className="mt-3 font-bold text-zinc-900">
-                  Transparent Pricing
+                  Discuss Project Scope
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-zinc-600">
-                  Clear, upfront rate cards ensure you know exactly what you are
-                  paying before the job starts.
+                  Share your requirements and discuss estimates, timelines, and
+                  deliverables with providers before work begins.
                 </p>
               </li>
               <li className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:col-span-2 lg:col-span-1">
@@ -101,11 +102,11 @@ export default function AboutPage() {
                   03
                 </span>
                 <h3 className="mt-3 font-bold text-zinc-900">
-                  Satisfaction Guarantee
+                  For Businesses and Providers
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-zinc-600">
-                  If something is not right, our customer care team and 30-day
-                  warranty coverage ensure it gets resolved promptly.
+                  Connect businesses planning factory projects with providers
+                  offering industrial construction and facility services.
                 </p>
               </li>
             </ul>
@@ -115,10 +116,10 @@ export default function AboutPage() {
         <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-blue-100 bg-blue-50/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <h2 className="text-lg font-bold text-indigo-950">
-              Have questions about Blinzone?
+              Have questions about a factory project?
             </h2>
             <p className="mt-1 text-sm text-zinc-600">
-              We&apos;re happy to help with your service questions.
+              Contact our team to discuss your facility or industrial work.
             </p>
           </div>
           <Link

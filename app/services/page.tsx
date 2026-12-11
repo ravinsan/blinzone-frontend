@@ -29,26 +29,24 @@ export async function generateMetadata({
 
   if (!categorySlug) {
     return {
-      title: "Services | Blinzone",
-      description: "Browse home services and find the right help for your needs.",
+      title: "Factory & Industrial Services | Blinzone",
+      description:
+        "Explore providers for factory construction, facility setup, equipment installation, and ongoing industrial work.",
     };
   }
 
   const categories = await getFrontendCategories();
   const category = categories.find((item) => item.slug === categorySlug);
-  if (!category) return { title: "Services | Blinzone" };
+  if (!category) return { title: "Factory & Industrial Services | Blinzone" };
 
-  const title =
-    category.seo?.meta_title?.trim() || `${category.name} Services | Blinzone`;
-  const description =
-    category.seo?.meta_description?.trim() ||
-    category.description ||
-    `Browse ${category.name.toLowerCase()} services from Blinzone.`;
-  const keywords =
-    category.seo?.meta_keyword?.trim() ||
-    [category.name, `${category.name} services`, "local services", "Blinzone"].join(
-      ", ",
-    );
+  const title = `${category.name} Factory & Industrial Services | Blinzone`;
+  const description = `Explore ${category.name.toLowerCase()} providers for factory construction, facility setup, and ongoing industrial work with Blinzone.`;
+  const keywords = [
+    category.name,
+    `${category.name} factory services`,
+    "industrial projects",
+    "Blinzone",
+  ].join(", ");
 
   return {
     title,
@@ -77,10 +75,11 @@ function ServicesContent({
       <section className="mt-6">
         <div className="mb-6">
           <h2 className="text-xl font-bold text-indigo-950 sm:text-2xl">
-            Choose a category to get started
+            Choose a factory work category
           </h2>
           <p className="mt-1 text-sm text-zinc-600">
-            Browse home services and find the right help for your needs.
+            Find providers for factory construction, facility setup, and
+            ongoing industrial work.
           </p>
         </div>
         {categories.length > 0 ? (
@@ -163,7 +162,7 @@ function ServicesContent({
           href={`/services?category=${encodeURIComponent(category.slug)}`}
           className="mt-3 inline-flex text-sm font-semibold text-blue-700 hover:text-blue-900"
         >
-          View all {category.name} services
+          View all {category.name} factory work
         </Link>
       </div>
     );
@@ -185,7 +184,7 @@ function ServicesContent({
         </p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-2xl font-extrabold tracking-tight text-indigo-950 sm:text-3xl">
-            {category.name} services
+            {category.name} factory work
           </h2>
           <Link
             href="/contact"
@@ -195,8 +194,8 @@ function ServicesContent({
           </Link>
         </div>
         <p className="mt-2 text-sm text-zinc-600">
-          {category.description ||
-            `Browse services or filter by the type of ${category.name.toLowerCase()} help you need.`}
+          Explore {category.name.toLowerCase()} providers for factory
+          construction, facility setup, or ongoing industrial work.
         </p>
       </div>
 
@@ -302,7 +301,7 @@ async function ServicesPageContent({
   return (
     <div className="bg-gradient-to-b from-blue-50/60 via-white to-white">
       <section className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-12 lg:px-8">
-        <nav aria-label="Breadcrumb" className="mb-8 text-sm">
+        <nav aria-label="Factory service breadcrumb" className="mb-8 text-sm">
           <ol className="flex items-center gap-2">
             <li>
               <Link
@@ -316,7 +315,7 @@ async function ServicesPageContent({
               /
             </li>
             <li aria-current="page" className="font-semibold text-indigo-950">
-              {category?.name ?? "Services"}
+              {category?.name ?? "Factory services"}
             </li>
           </ol>
         </nav>

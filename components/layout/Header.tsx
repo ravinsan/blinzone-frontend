@@ -183,8 +183,8 @@ function HeaderSearchFormFallback() {
         type="search"
         name="q"
         required
-        placeholder="Search services"
-        aria-label="Search services"
+        placeholder="Search factory and industrial services"
+        aria-label="Search factory and industrial services"
         className="min-w-0 flex-1 rounded-lg border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
       />
       <button

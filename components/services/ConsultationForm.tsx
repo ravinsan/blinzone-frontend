@@ -208,7 +208,7 @@ export default function ConsultationForm({
     >
       <div className="mb-5">
         <h3 className="mt-1 text-xl font-bold text-indigo-950">
-          Get Free Consultation
+          Discuss Your Factory Project
         </h3>
       </div>
 
@@ -258,7 +258,7 @@ export default function ConsultationForm({
           <input type="hidden" name="service_id" value={serviceId} />
         ) : (
           <label className="text-sm font-semibold text-zinc-700">
-            Service
+            Project / service type
             <select
               name="service_id"
               value={selectedServiceId}
@@ -330,14 +330,14 @@ export default function ConsultationForm({
         </label>
 
         <label className="text-sm font-semibold text-zinc-700 sm:col-span-2">
-          Service Area Address
+          Factory / Project Site Address
           <textarea
             name="address"
             autoComplete="street-address"
             rows={2}
             maxLength={255}
             required
-            placeholder="Enter the service area address"
+            placeholder="Enter the             Factory / Project Site Address"
             className={`${fieldClassName} resize-y`}
           />
         </label>
@@ -383,7 +383,7 @@ export default function ConsultationForm({
             name="message"
             rows={3}
             required
-            placeholder="Tell us what you need help with..."
+            placeholder="Describe the factory work or project you need..."
             className={`${fieldClassName} resize-y`}
           />
         </label>
@@ -400,7 +400,9 @@ export default function ConsultationForm({
         disabled={isSubmitting}
         className="mt-4 w-full rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {isSubmitting ? "Submitting enquiry..." : "Request free consultation"}
+        {isSubmitting
+          ? "Submitting project enquiry..."
+          : "Request project consultation"}
       </button>
 
       {feedback && (
@@ -451,8 +453,8 @@ export default function ConsultationForm({
             id="enquiry-success-message"
             className="mt-2 text-sm leading-6 text-zinc-600"
           >
-            Thank you for your enquiry. Our team will get in touch with you
-            soon.
+            Thank you for sharing your project requirements. Our team will get
+            in touch with you soon.
           </p>
           <button
             type="button"

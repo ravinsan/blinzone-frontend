@@ -3,8 +3,8 @@ import { siteConfig } from "@/lib/siteConfig";
 import LegalPageLayout from "@/components/legal/LegalPageLayout";
 
 export const metadata = constructMetadata({
-  title: "Privacy Policy - Data Protection & User Privacy",
-  description: `Learn how ${siteConfig.name} collects, protects, and handles your personal information with enterprise-grade security.`,
+  title: "Privacy Policy - Factory Project & Vendor Data",
+  description: `Learn how ${siteConfig.name} collects and uses contact, business, and project information for industrial service enquiries and vendor registration.`,
   canonical: "https://blinzone.com/privacy",
 });
 
@@ -29,11 +29,11 @@ export default function PrivacyPage() {
         </h2>
         <div className="mt-3 space-y-4 text-sm leading-7 text-zinc-600 sm:text-base">
           <p>
-            When you use {siteConfig.name}, we collect personal details you
-            provide to us directly when creating an account, booking a service,
-            or communicating with customer care. This includes your name, phone
-            number, physical address for service fulfillment, and billing
-            details.
+            When you use {siteConfig.name}, we collect information you provide
+            when submitting a factory project enquiry, registering a business,
+            or contacting our team. This may include your name, phone number,
+            email, business details, project requirements, and facility or
+            service address.
           </p>
           <p>
             We also automatically collect diagnostic telemetry, device
@@ -52,16 +52,15 @@ export default function PrivacyPage() {
         </h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-zinc-600 sm:text-base">
           <li>
-            Dispatching verified technicians and vendors to your specified
-            service address.
+            Responding to factory construction, facility setup, and industrial
+            service enquiries.
           </li>
           <li>
-            Processing payments, invoicing, and handling service guarantee
-            claims.
+            Reviewing vendor registrations and communicating about project
+            requirements and potential providers.
           </li>
           <li>
-            Sending SMS and email order notifications, live tracking, and
-            support updates.
+            Sending relevant updates about your enquiry or registration.
           </li>
           <li>
             Continuous improvements to our platform matching algorithms and
@@ -78,11 +77,11 @@ export default function PrivacyPage() {
           3. Data Sharing & Security
         </h2>
         <p className="mt-3 text-sm leading-7 text-zinc-600 sm:text-base">
-          We do not sell, rent, or monetize your personal information to
-          third-party advertisers. We strictly share necessary service address
-          and job details with the confirmed vendor assigned to your booking.
-          All customer records are encrypted both in transit and at rest using
-          modern encryption standards.
+          We do not sell your personal information to third-party advertisers.
+          When needed to respond to an enquiry, relevant business or project
+          details may be shared with providers involved in discussing that
+          request. We take reasonable steps to protect information submitted
+          through the platform.
         </p>
       </section>
 
@@ -94,10 +93,9 @@ export default function PrivacyPage() {
           4. Your Rights & Choices
         </h2>
         <p className="mt-3 text-sm leading-7 text-zinc-600 sm:text-base">
-          You have full ownership of your personal profile. You may access,
-          review, modify, or request deletion of your account and related
-          booking records at any time by contacting our privacy compliance desk
-          at{" "}
+          You may contact us to ask about, correct, or request deletion of
+          personal information you have submitted, subject to applicable
+          requirements. Contact our team at{" "}
           <a
             href={`mailto:${siteConfig.contact.email}`}
             className="font-semibold text-blue-700 underline underline-offset-2"

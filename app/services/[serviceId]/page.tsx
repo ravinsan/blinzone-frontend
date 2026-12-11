@@ -8,7 +8,6 @@ import ConsultationForm from "@/components/services/ConsultationForm";
 import ServiceCard from "@/components/services/ServiceCard";
 import {
   getFrontendCategories,
-  getFrontendServiceSeo,
 } from "@/lib/frontendCategories";
 import { serviceCatalog, type HomeService } from "@/lib/serviceCatalog";
 import { serviceSlug } from "@/lib/serviceCategories";
@@ -41,22 +40,19 @@ export async function generateMetadata({
 
   if (staticCategory && staticService) {
     return {
-      title: `${staticService.name} | ${staticCategory.name} Services | Blinzone`,
-      description: `Learn about ${staticService.name} from Blinzone.`,
+      title: `${staticService.name} | Factory & Industrial Work | Blinzone`,
+      description: `Explore ${staticService.name} for factory construction, facility setup, or ongoing industrial work with Blinzone.`,
       keywords: [
         staticService.name,
         staticCategory.name,
         staticService.subcategory,
-        "local services",
+        "industrial services",
         "Blinzone",
       ].join(", "),
     };
   }
 
-  const [categories, seo] = await Promise.all([
-    getFrontendCategories(),
-    getFrontendServiceSeo(serviceId),
-  ]);
+  const categories = await getFrontendCategories();
   const category = categories.find((item) =>
     item.services.some((service) => service.slug === serviceId),
   );
@@ -66,23 +62,18 @@ export async function generateMetadata({
     return { title: "Service Not Found | Blinzone" };
   }
 
-  const title =
-    seo?.meta_title?.trim() ||
-    `${service.name} | ${category.name} Services | Blinzone`;
-  const description =
-    seo?.meta_description?.trim() ||
-    `Find ${service.name} in ${category.name} with Blinzone. Explore service details and connect with local vendors for your needs.`;
-  const keywords =
-    seo?.meta_keyword?.trim() ||
-    [
-      service.name,
-      category.name,
-      service.subcategory,
-      "local services",
-      "Blinzone",
-    ]
-      .filter(Boolean)
-      .join(", ");
+  const title = `${service.name} | Factory & Industrial Work | Blinzone`;
+  const description = `Explore ${service.name} from ${category.name} providers for factory and industrial projects with Blinzone.`;
+  const keywords = [
+    service.name,
+    category.name,
+    service.subcategory,
+    "factory construction",
+    "industrial services",
+    "Blinzone",
+  ]
+    .filter(Boolean)
+    .join(", ");
 
   return {
     title,
@@ -223,8 +214,7 @@ async function ServiceDetailContent({
                 {service.name}
               </h1>
               <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600">
-                {service.description ||
-                  `Need help with ${service.name.toLowerCase()}? Tell our team what you need, and we&apos;ll guide you through the next steps.`}
+                {`Need ${service.name.toLowerCase()} for your factory or facility? Share your project requirements and discuss next steps with our team.`}
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">
@@ -238,7 +228,7 @@ async function ServiceDetailContent({
                 </a>
               </div>
               <p className="mt-3 text-xs text-zinc-500">
-                Contact us to discuss your requirements and service details.
+                Contact us to discuss your factory project requirements.
               </p>
             </div>
 
@@ -260,7 +250,7 @@ async function ServiceDetailContent({
               />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-100">
-                  Blinzone home services
+                  Factory & industrial projects
                 </p>
                 <p className="mt-1 text-lg font-bold sm:text-xl">
                   {service.name}
@@ -278,17 +268,17 @@ async function ServiceDetailContent({
         <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <div className="lg:sticky lg:top-40">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
-              Personal service guidance
+              Factory project enquiry
             </p>
             <h2
               id="consultation-section-heading"
               className="mt-2 text-2xl font-extrabold tracking-tight text-indigo-950 sm:text-3xl"
             >
-              Let&apos;s talk about what you need
+              Let&apos;s discuss your project
             </h2>
             <p className="mt-3 text-sm leading-6 text-zinc-600 sm:text-base">
-              Share your contact details and location in the consultation form.
-              Our team can help answer your questions about {service.name}.
+              Share your contact details, factory location, and project
+              requirements. Our team can help you discuss {service.name}.
             </p>
 
             <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
@@ -333,16 +323,16 @@ async function ServiceDetailContent({
         <ol className="mt-7 grid gap-4 sm:grid-cols-3">
           {[
             {
-              title: "Share your needs",
-              description: "Tell us a little about the service you are looking for.",
+              title: "Describe the work",
+              description: "Share your facility needs, work scope, and timeline.",
             },
             {
-              title: "Talk with our team",
-              description: "Ask questions and get guidance about the service.",
+              title: "Discuss requirements",
+              description: "Review project details and possible next steps.",
             },
             {
-              title: "Plan the next step",
-              description: "Discuss the details directly with our team.",
+              title: "Coordinate with providers",
+              description: "Discuss estimates, schedules, and deliverables.",
             },
           ].map((step, index) => (
             <li
@@ -370,7 +360,7 @@ async function ServiceDetailContent({
                   Explore more
                 </p>
                 <h2 className="mt-2 text-2xl font-extrabold text-indigo-950">
-                  More {category.name} services
+                  More {category.name} factory work
                 </h2>
               </div>
               <Link

@@ -279,7 +279,7 @@ export async function getFrontendCategoryWithServices(): Promise<
 
   if (!response.ok) {
     throw new Error(
-      `Could not load home service categories (${response.status} ${response.statusText}).`,
+      `Could not load factory and industrial service categories (${response.status} ${response.statusText}).`,
     );
   }
 

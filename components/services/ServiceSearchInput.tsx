@@ -69,7 +69,7 @@ export default function ServiceSearchInput({
         value={query}
         required
         role="combobox"
-        aria-label="Search services"
+        aria-label="Search factory and industrial services"
         aria-autocomplete="list"
         aria-expanded={isSuggestionsOpen}
         aria-controls={listId}
@@ -78,7 +78,7 @@ export default function ServiceSearchInput({
             ? `${listId}-option-${activeIndex}`
             : undefined
         }
-        placeholder="Search services"
+        placeholder="Search factory and industrial services"
         className={className}
         onChange={(event) => {
           setQuery(event.target.value);

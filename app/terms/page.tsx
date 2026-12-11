@@ -3,8 +3,8 @@ import { siteConfig } from "@/lib/siteConfig";
 import LegalPageLayout from "@/components/legal/LegalPageLayout";
 
 export const metadata = constructMetadata({
-  title: "Terms of Service - User & Vendor Agreement",
-  description: `Review the operational terms, booking rules, vendor policies, and dispute resolution guidelines of ${siteConfig.name}.`,
+  title: "Terms of Service - Industrial Projects & Providers",
+  description: `Review the terms for using ${siteConfig.name} to explore factory construction, facility setup, and industrial service providers.`,
   canonical: "https://blinzone.com/terms",
 });
 
@@ -15,10 +15,10 @@ export default function TermsPage() {
       lastUpdated={`January 1, 2026 · Agreement between user and ${siteConfig.name}`}
       sections={[
         { id: "acceptance", title: "Acceptance of Terms" },
-        { id: "marketplace", title: "Marketplace & Booking" },
-        { id: "pricing", title: "Pricing & Payment" },
-        { id: "cancellations", title: "Cancellations" },
-        { id: "liability", title: "Limitation of Liability" },
+        { id: "marketplace", title: "Project Providers" },
+        { id: "pricing", title: "Project Scope & Costs" },
+        { id: "cancellations", title: "Project Changes" },
+        { id: "liability", title: "Provider Work & Responsibilities" },
       ]}
     >
       <section
@@ -30,8 +30,9 @@ export default function TermsPage() {
         </h2>
         <p className="mt-3 text-sm leading-7 text-zinc-600 sm:text-base">
           By accessing or using the {siteConfig.name} platform, mobile portals,
-          or booking services, you agree to comply with and be bound by these
-          Terms of Service. If you do not agree, please do not use our services.
+          or using the platform to submit factory project enquiries or register
+          as an industrial provider, you agree to these Terms of Service. If
+          you do not agree, please do not use the platform.
         </p>
       </section>
 
@@ -43,11 +44,11 @@ export default function TermsPage() {
           2. Marketplace & Booking Services
         </h2>
         <p className="mt-3 text-sm leading-7 text-zinc-600 sm:text-base">
-          {siteConfig.name} operates an on-demand marketplace connecting
-          consumers with verified third-party technicians, repair specialists,
-          and service vendors. While we conduct rigorous screening, background
-          verification, and quality audits, independent vendors remain liable
-          for adhering to professional standards during on-site execution.
+          {siteConfig.name} helps businesses discover and contact independent
+          providers for factory construction, facility setup, equipment
+          installation, repairs, and ongoing industrial work. Providers are
+          responsible for their own qualifications, workforce, permits,
+          safety practices, and delivery of agreed work.
         </p>
       </section>
 
@@ -56,15 +57,13 @@ export default function TermsPage() {
         className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
-          3. Pricing, Billing & Payment
+          3. Project Scope, Costs & Payment
         </h2>
         <p className="mt-3 text-sm leading-7 text-zinc-600 sm:text-base">
-          All prices quoted on the platform include baseline labor and
-          inspection charges unless clearly stated otherwise. Any supplemental
-          spare parts, refrigerant, or extensive carpentry will be itemized and
-          approved by the customer prior to installation. Payments must be
-          processed through our verified gateway or directly via authorized
-          payment modes.
+          Project scope, deliverables, materials, timelines, pricing, and
+          payment arrangements should be agreed directly between the business
+          and provider before work begins. Confirm any applicable platform fees
+          and payment terms before proceeding.
         </p>
       </section>
 
@@ -73,12 +72,12 @@ export default function TermsPage() {
         className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
-          4. Cancellations & Rescheduling
+          4. Project Changes & Cancellations
         </h2>
         <p className="mt-3 text-sm leading-7 text-zinc-600 sm:text-base">
-          Bookings can be rescheduled or cancelled without fee up to 2 hours
-          before the scheduled appointment window. Cancellations made after a
-          technician has arrived on-site may incur a nominal dispatch fee.
+          Changes to project scope, schedule, or cancellation should be
+          discussed directly with the provider and handled according to the
+          written quotation or agreement for that project.
         </p>
       </section>
 
@@ -87,14 +86,13 @@ export default function TermsPage() {
         className="scroll-mt-32 rounded-2xl border border-zinc-100 bg-white p-4 shadow-sm sm:p-6"
       >
         <h2 className="text-lg font-bold text-indigo-950">
-          5. Limitation of Liability
+          5. Provider Work & Responsibilities
         </h2>
         <p className="mt-3 text-sm leading-7 text-zinc-600 sm:text-base">
-          {siteConfig.name} provides a 30-day service satisfaction warranty on
-          qualified repairs. In the event of an unsatisfactory repair, we will
-          re-dispatch a technician at zero additional inspection cost. Total
-          liability is limited to the value of the service fee paid for that
-          specific booking.
+          The provider and business are responsible for documenting the
+          project scope, acceptance criteria, warranties, and remedies in their
+          agreement. Nothing in these terms removes rights or obligations that
+          cannot be excluded under applicable law.
         </p>
       </section>
     </LegalPageLayout>
