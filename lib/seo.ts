@@ -5,7 +5,7 @@ interface ConstructMetadataParams {
   title?: string;
   description?: string;
   image?: string;
-  icons?: string;
+  icons?: Metadata["icons"];
   noIndex?: boolean;
   canonical?: string;
   keywords?: string[];
@@ -15,7 +15,7 @@ export function constructMetadata({
   title,
   description = siteConfig.description,
   image = siteConfig.ogImage,
-  icons = "/favicon.ico",
+  icons,
   noIndex = false,
   canonical,
   keywords = siteConfig.keywords,
@@ -50,7 +50,18 @@ export function constructMetadata({
       images: [image],
       creator: "@blinzone",
     },
-    icons,
+    icons: icons ?? {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+        { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      ],
+      apple: [
+        { url: "/favicon/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      ],
+      shortcut: ["/favicon.ico"],
+    },
+    manifest: "/favicon/site.webmanifest",
     metadataBase: new URL(siteConfig.url),
     ...(canonical && { alternates: { canonical } }),
     ...(noIndex && {

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import CategoryNavigation, {
   type CategoryNavigationItem,
@@ -17,25 +18,17 @@ export default function Header() {
         <div className="mx-auto flex min-h-[78px] max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-2.5"
+            className="flex shrink-0 items-center"
             aria-label={`${siteConfig.name} home`}
           >
-            <svg
-              aria-hidden="true"
-              className="h-9 w-9 text-blue-600"
-              viewBox="0 0 40 40"
-              fill="none"
-            >
-              <path
-                d="M5 8h21a8 8 0 0 1 0 16H12m-7 0h19a8 8 0 0 1 0 16H5"
-                stroke="currentColor"
-                strokeWidth="5"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span className="text-[30px] font-black leading-none tracking-tight text-blue-700 sm:text-[34px]">
-              Blinzone
-            </span>
+            <Image
+              src={siteConfig.logo}
+              alt={siteConfig.name}
+              width={1060}
+              height={200}
+              priority
+              className="h-9 w-auto sm:h-11"
+            />
           </Link>
 
           <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm sm:text-base">

@@ -3,7 +3,9 @@ export const siteConfig = {
   description:
     "Find industrial partners for factory construction, facility setup, equipment installation, and ongoing operations with Blinzone.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://blinzone.com",
-  ogImage: "https://blinzone.com/og.jpg",
+  logo: "/logo/blinzone-logo.png",
+  icon: "/logo/blinzone-icon.png",
+  ogImage: "/og/og-blinzone.png",
   contact: {
     email: "support@blinzone.com",
     phone: "+91 70115 56425",

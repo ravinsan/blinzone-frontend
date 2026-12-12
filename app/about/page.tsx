@@ -20,6 +20,7 @@ export default function AboutPage() {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
+      logo: `${siteConfig.url}${siteConfig.logo}`,
     },
   };
 

@@ -21,6 +21,8 @@ export default function ContactPage() {
     mainEntity: {
       "@type": "Organization",
       name: siteConfig.name,
+      url: siteConfig.url,
+      logo: `${siteConfig.url}${siteConfig.logo}`,
       email: siteConfig.contact.email,
       telephone: siteConfig.contact.phone,
       address: siteConfig.contact.address,

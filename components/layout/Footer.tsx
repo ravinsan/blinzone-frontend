@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -61,24 +62,15 @@ export default function Footer() {
             <Link
               href="/"
               aria-label={`${siteConfig.name} home`}
-              className="inline-flex items-center gap-2.5"
+              className="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-sm transition hover:bg-blue-50"
             >
-              <svg
-                aria-hidden="true"
-                className="h-8 w-8 text-blue-200"
-                viewBox="0 0 40 40"
-                fill="none"
-              >
-                <path
-                  d="M5 8h21a8 8 0 0 1 0 16H12m-7 0h19a8 8 0 0 1 0 16H5"
-                  stroke="currentColor"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span className="text-2xl font-black tracking-tight text-white">
-                {siteConfig.name}
-              </span>
+              <Image
+                src={siteConfig.logo}
+                alt={siteConfig.name}
+                width={1060}
+                height={200}
+                className="h-8 w-auto sm:h-9"
+              />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-blue-100">
               Find providers for factory construction, facility setup,
