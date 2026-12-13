@@ -200,7 +200,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="bg-white text-zinc-900">
+    <div className="bg-white text-[lab(11_5.92_-30.18)]">
       {/* Schema Injection for Search Engine Crawlers */}
       <script
         type="application/ld+json"
@@ -223,12 +223,12 @@ export default function Home() {
         />
         <div className="relative mx-auto flex min-h-[360px] max-w-7xl flex-col items-center justify-center px-4 py-10 text-center sm:min-h-[390px] sm:px-6 sm:py-12 lg:px-8">
           <div className="max-w-5xl space-y-3 sm:space-y-4">
-            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-zinc-700 sm:text-xs">
-              Welcome to <span className="text-blue-700">Blinzone</span>
+            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[lab(11_5.92_-30.18)] sm:text-xs">
+              Welcome to <span className="text-[lab(61_59.09_70.31)]">Blinzone</span>
             </p>
             <h1 className="text-4xl font-black leading-[1.08] tracking-tight text-indigo-950 sm:text-5xl lg:text-6xl">
               Factory projects,{" "}
-              <span className="text-blue-600">from build to operations.</span>
+              <span className="text-[lab(61_59.09_70.31)]">from build to operations.</span>
             </h1>
             <Suspense
               fallback={
@@ -258,7 +258,7 @@ export default function Home() {
             <div className="pt-2">
               <Link
                 href="/contact"
-                className="inline-flex rounded-md bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-[0_12px_30px_rgba(37,99,235,0.22)] transition hover:bg-blue-700 sm:text-base"
+                className="inline-flex rounded-md bg-[lab(10_7.05_-29.47)] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_30px_rgba(37,99,235,0.22)] transition hover:bg-[lab(62_57.35_71.1)] focus-visible:outline-2 sm:text-base"
               >
                 Discuss Your Project
               </Link>
@@ -310,7 +310,7 @@ export default function Home() {
                   ✓
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold text-zinc-900">
+                  <span className="block text-sm font-semibold text-[lab(11_5.92_-30.18)]">
                     {promise.english}
                   </span>
                   <span className="mt-0.5 block text-xs text-zinc-600">
@@ -344,12 +344,12 @@ export default function Home() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-blue-700">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[lab(61_59.09_70.31)]">
               Factory & Industrial Work
             </p>
             <h2
               id="popular-categories-heading"
-              className="mt-2 text-2xl font-extrabold tracking-tight text-indigo-950 sm:text-3xl"
+              className="mt-2 text-2xl font-extrabold tracking-tight text-[lab(11_5.92_-30.18)] sm:text-3xl"
             >
               Explore Factory Services by Category
             </h2>
@@ -375,7 +375,7 @@ export default function Home() {
       <section className="border-t border-blue-100 bg-white pb-8 pt-8 sm:pb-10 sm:pt-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[lab(11_5.92_-30.18)]">
               Why Choose Blinzone
             </h2>
             <p className="mt-2 text-sm text-zinc-500">
@@ -393,7 +393,7 @@ export default function Home() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 mb-5">
                   {item.icon}
                 </div>
-                <h3 className="text-lg font-bold text-zinc-900">
+                <h3 className="text-lg font-bold text-[lab(11_5.92_-30.18)]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm text-zinc-600 leading-relaxed">
@@ -407,7 +407,7 @@ export default function Home() {
 
       <section
         aria-labelledby="working-process-heading"
-        className="bg-blue-800 pb-14 pt-8 sm:pb-16 sm:pt-10"
+        className="bg-[lab(10_7.05_-29.47)] pb-14 pt-8 sm:pb-16 sm:pt-10"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-9 max-w-2xl text-center sm:mb-12">
@@ -440,7 +440,7 @@ export default function Home() {
                     0{index + 1}
                   </span>
                 </div>
-                <h3 className="mt-5 text-lg font-bold leading-snug text-zinc-900">
+                <h3 className="mt-5 text-lg font-bold leading-snug text-[lab(11_5.92_-30.18)]">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-zinc-600">
@@ -454,7 +454,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-14 sm:pt-10 lg:px-8">
         <div className="mx-auto max-w-4xl space-y-4 rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-6 text-center sm:p-10">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[lab(11_5.92_-30.18)]">
             Planning a factory project?
           </h2>
           <p className="text-sm text-zinc-600 max-w-xl mx-auto leading-relaxed">
@@ -464,7 +464,7 @@ export default function Home() {
           <div className="pt-1">
             <Link
               href="/contact"
-              className="inline-flex rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+              className="inline-flex rounded-xl bg-[lab(10_7.05_-29.47)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[lab(62_57.35_71.1)] focus-visible:outline-2"
             >
               Get in Touch
             </Link>
@@ -549,7 +549,7 @@ async function HomeServiceCategoryRails() {
         >
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
-              <h2 className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl">
+              <h2 className="text-xl font-extrabold tracking-tight text-[lab(11_5.92_-30.18)] sm:text-2xl">
                 {category.name}
               </h2>
               <p className="mt-1 text-sm text-zinc-500">

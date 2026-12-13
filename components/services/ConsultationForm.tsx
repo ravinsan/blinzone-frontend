@@ -198,7 +198,7 @@ export default function ConsultationForm({
   }
 
   const fieldClassName =
-    "mt-1.5 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
+    "mt-1.5 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-sm text-[lab(11_5.92_-30.18)] outline-none transition placeholder:text-zinc-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
 
   return (
     <>
@@ -213,7 +213,7 @@ export default function ConsultationForm({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-sm font-semibold text-zinc-700">
+        <label className="text-sm font-semibold text-[lab(11_5.92_-30.18)]">
           Name
           <input
             type="text"
@@ -226,7 +226,7 @@ export default function ConsultationForm({
           />
         </label>
 
-        <label className="text-sm font-semibold text-zinc-700">
+        <label className="text-sm font-semibold text-[lab(11_5.92_-30.18)]">
           Email
           <input
             type="email"
@@ -239,7 +239,7 @@ export default function ConsultationForm({
           />
         </label>
 
-        <label className="text-sm font-semibold text-zinc-700">
+        <label className="text-sm font-semibold text-[lab(11_5.92_-30.18)]">
           Mobile number
           <input
             type="tel"
@@ -257,7 +257,7 @@ export default function ConsultationForm({
         {serviceId ? (
           <input type="hidden" name="service_id" value={serviceId} />
         ) : (
-          <label className="text-sm font-semibold text-zinc-700">
+          <label className="text-sm font-semibold text-[lab(11_5.92_-30.18)]">
             Project / service type
             <select
               name="service_id"
@@ -278,7 +278,7 @@ export default function ConsultationForm({
           </label>
         )}
 
-        <label className="text-sm font-semibold text-zinc-700">
+        <label className="text-sm font-semibold text-[lab(11_5.92_-30.18)]">
           State / UT
           <select
             name="state_id"
@@ -304,7 +304,7 @@ export default function ConsultationForm({
           </select>
         </label>
 
-        <label className="text-sm font-semibold text-zinc-700">
+        <label className="text-sm font-semibold text-[lab(11_5.92_-30.18)]">
           City
           <select
             name="city_id"
@@ -329,7 +329,7 @@ export default function ConsultationForm({
           </select>
         </label>
 
-        <label className="text-sm font-semibold text-zinc-700 sm:col-span-2">
+        <label className="text-sm font-semibold text-[lab(11_5.92_-30.18)] sm:col-span-2">
           Factory / Project Site Address
           <textarea
             name="address"
@@ -342,7 +342,7 @@ export default function ConsultationForm({
           />
         </label>
 
-        <label className="text-sm font-semibold text-zinc-700">
+        <label className="text-sm font-semibold text-[lab(11_5.92_-30.18)]">
           Pincode
           <input
             type="text"
@@ -357,7 +357,7 @@ export default function ConsultationForm({
           />
         </label>
 
-        <label className="text-sm font-semibold text-zinc-700">
+        <label className="text-sm font-semibold text-[lab(11_5.92_-30.18)]">
           Captcha: {captcha ? `${captcha.left} + ${captcha.right}` : "Loading"}
           <input
             type="text"
@@ -377,7 +377,7 @@ export default function ConsultationForm({
           />
         </label>
 
-        <label className="text-sm font-semibold text-zinc-700 sm:col-span-2">
+        <label className="text-sm font-semibold text-[lab(11_5.92_-30.18)] sm:col-span-2">
           Message
           <textarea
             name="message"
@@ -398,7 +398,7 @@ export default function ConsultationForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-4 w-full rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-4 w-full rounded-lg bg-[lab(10_7.05_-29.47)] px-5 py-3 text-sm font-bold text-white transition hover:bg-[lab(62_57.35_71.1)] focus-visible:outline-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting
           ? "Submitting project enquiry..."
@@ -459,7 +459,7 @@ export default function ConsultationForm({
           <button
             type="button"
             onClick={() => router.push("/thank-you")}
-            className="mt-6 inline-flex min-w-28 items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="mt-6 inline-flex min-w-28 items-center justify-center rounded-lg bg-[lab(10_7.05_-29.47)] px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             OK
           </button>

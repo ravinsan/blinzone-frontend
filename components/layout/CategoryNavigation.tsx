@@ -133,7 +133,7 @@ export default function CategoryNavigation({
           <Link
             href={`/services?category=${encodeURIComponent(category.slug)}&subcategory=${encodeURIComponent(slug)}`}
             onClick={closeMenus}
-            className="block whitespace-nowrap px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-blue-50 hover:text-blue-700"
+            className="block whitespace-nowrap px-4 py-2.5 text-sm font-medium text-[lab(11_5.92_-30.18)] transition hover:bg-blue-50 hover:text-blue-700"
           >
             {subcategory.name}
           </Link>
@@ -145,7 +145,7 @@ export default function CategoryNavigation({
     <nav
       ref={navRef}
       aria-label="Factory and industrial service categories"
-      className="relative flex min-w-0 flex-1 flex-wrap items-center gap-x-5 overflow-visible text-sm font-semibold text-zinc-700 sm:gap-x-8 sm:text-[15px]"
+      className="relative flex min-w-0 flex-1 flex-wrap items-center gap-x-5 overflow-visible text-sm font-semibold text-[lab(11_5.92_-30.18)] sm:gap-x-8 sm:text-[15px]"
     >
       {visibleCategories.map((category, index) => {
         const menuId = `category-subcategories-${index}`;
@@ -217,7 +217,7 @@ export default function CategoryNavigation({
                       onClick={() =>
                         setOpenMoreCategory(isOpen ? null : category.slug)
                       }
-                      className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-sm font-semibold text-zinc-700 transition hover:bg-blue-50 hover:text-blue-700"
+                      className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-sm font-semibold text-[lab(11_5.92_-30.18)] transition hover:bg-blue-50 hover:text-blue-700"
                     >
                       {category.name}
                       <Chevron className="-rotate-90" />

@@ -34,7 +34,7 @@ export default function Header() {
           <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm sm:text-base">
             <Link
               href="/vendor-registration"
-              className="inline-flex items-center justify-center rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="inline-flex items-center justify-center rounded-full bg-[lab(10_7.05_-29.47)] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-[lab(62_57.35_71.1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               Vendor Registration
             </Link>
@@ -182,7 +182,7 @@ function HeaderSearchFormFallback() {
       />
       <button
         type="submit"
-        className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+        className="rounded-lg bg-[lab(10_7.05_-29.47)] px-3 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
       >
         Search
       </button>
@@ -207,7 +207,7 @@ async function HeaderSearchForm() {
       />
       <button
         type="submit"
-        className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+        className="rounded-lg bg-[lab(10_7.05_-29.47)] px-3 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
       >
         Search
       </button>

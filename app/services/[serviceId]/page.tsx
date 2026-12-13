@@ -202,7 +202,7 @@ async function ServiceDetailContent({
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" className="font-medium text-zinc-700">
+              <li aria-current="page" className="font-medium text-[lab(11_5.92_-30.18)]">
                 {service.name}
               </li>
             </ol>
@@ -342,7 +342,7 @@ async function ServiceDetailContent({
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-bold text-blue-700 shadow-sm">
                 0{index + 1}
               </span>
-              <h3 className="mt-4 font-bold text-zinc-900">{step.title}</h3>
+              <h3 className="mt-4 font-bold text-[lab(11_5.92_-30.18)]">{step.title}</h3>
               <p className="mt-1 text-sm leading-6 text-zinc-600">
                 {step.description}
               </p>

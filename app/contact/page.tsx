@@ -41,7 +41,7 @@ export default function ContactPage() {
         <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
           Get in Touch
         </span>
-        <h1 className="text-4xl font-extrabold text-zinc-900 sm:text-5xl">
+        <h1 className="text-4xl font-extrabold text-[lab(11_5.92_-30.18)] sm:text-5xl">
           Discuss Your Factory Project
         </h1>
         <p className="text-sm text-zinc-500 max-w-lg mx-auto">
@@ -52,22 +52,22 @@ export default function ContactPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         {/* Contact Info Card */}
         <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-8 space-y-6">
-          <h2 className="text-xl font-bold text-zinc-900">Contact Information</h2>
+          <h2 className="text-xl font-bold text-[lab(11_5.92_-30.18)]">Contact Information</h2>
           <div className="space-y-4 text-sm text-zinc-600">
             <div>
-              <p className="font-semibold text-zinc-900">Support Email</p>
+              <p className="font-semibold text-[lab(11_5.92_-30.18)]">Support Email</p>
               <a href={`mailto:${siteConfig.contact.email}`} className="text-blue-600 hover:underline">
                 {siteConfig.contact.email}
               </a>
             </div>
             <div>
-              <p className="font-semibold text-zinc-900">Phone Hotline</p>
+              <p className="font-semibold text-[lab(11_5.92_-30.18)]">Phone Hotline</p>
               <a href={`tel:${siteConfig.contact.phone}`} className="text-blue-600 hover:underline">
                 {siteConfig.contact.phone}
               </a>
             </div>
             <div>
-              <p className="font-semibold text-zinc-900">Address</p>
+              <p className="font-semibold text-[lab(11_5.92_-30.18)]">Address</p>
               <p>{siteConfig.contact.address}</p>
             </div>
           </div>

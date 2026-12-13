@@ -33,7 +33,7 @@ async function SearchContent({
         />
         <button
           type="submit"
-          className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700"
+          className="rounded-lg bg-[lab(10_7.05_-29.47)] px-5 py-3 font-semibold text-white transition hover:bg-blue-700"
         >
           Search
         </button>
@@ -44,7 +44,7 @@ async function SearchContent({
           <p className="text-sm text-zinc-600">
             {results.length} {results.length === 1 ? "result" : "results"}{" "}
             found for{" "}
-            <span className="font-semibold text-zinc-900">
+            <span className="font-semibold text-[lab(11_5.92_-30.18)]">
               &ldquo;{query}&rdquo;
             </span>
           </p>

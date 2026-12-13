@@ -41,7 +41,7 @@ export default function RotatingServiceNames({
         className="relative mx-auto block h-9 w-full overflow-hidden text-center sm:h-12 lg:h-14"
       >
         <span
-          className={`absolute inset-0 flex items-center justify-center whitespace-nowrap text-2xl font-black leading-none text-blue-600 transition-all duration-300 ease-in-out motion-reduce:transition-none sm:text-4xl lg:text-5xl ${
+          className={`absolute inset-0 flex items-center justify-center whitespace-nowrap text-2xl font-black leading-none text-[lab(61_59.09_70.31)] transition-all duration-300 ease-in-out motion-reduce:transition-none sm:text-4xl lg:text-5xl ${
             isVisible ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
           }`}
         >

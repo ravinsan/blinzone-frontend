@@ -209,7 +209,7 @@ function ServicesContent({
           className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
             selectedSubcategory
               ? "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
-              : "border-blue-600 bg-blue-600 text-white"
+              : "border-blue-600 bg-[lab(10_7.05_-29.47)] text-white"
           }`}
         >
           All
@@ -225,7 +225,7 @@ function ServicesContent({
               aria-current={isSelected ? "page" : undefined}
               className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
                 isSelected
-                  ? "border-blue-600 bg-blue-600 text-white"
+                  ? "border-blue-600 bg-[lab(10_7.05_-29.47)] text-white"
                   : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
               }`}
             >

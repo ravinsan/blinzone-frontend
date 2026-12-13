@@ -184,9 +184,9 @@ export default function VendorRegistrationForm() {
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               Industrial Partner Registration
             </span>
-            <h1 className="mt-5 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">
+            <h1 className="mt-5 text-3xl font-black tracking-tight text-[lab(11_5.92_-30.18)] sm:text-5xl">
               Bring your expertise
-              <span className="block text-blue-700">to factory projects</span>
+              <span className="block text-[lab(61_59.09_70.31)]">to factory projects</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
               Register your industrial business to connect with companies
@@ -439,7 +439,7 @@ export default function VendorRegistrationForm() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[lab(10_7.05_-29.47)] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting
                   ? "Submitting registration..."

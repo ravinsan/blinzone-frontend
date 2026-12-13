@@ -33,7 +33,7 @@ export default function ServiceCard({ service }: { service: HomeService }) {
               {service.subcategory}
             </p>
           )}
-          <h3 className="mt-1 text-sm font-bold leading-5 text-zinc-900 transition group-hover:text-blue-700 sm:text-base">
+          <h3 className="mt-1 text-sm font-bold leading-5 text-[lab(11_5.92_-30.18)] transition group-hover:text-blue-700 sm:text-base">
             {service.name}
           </h3>
         </div>

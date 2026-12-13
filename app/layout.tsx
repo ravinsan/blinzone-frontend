@@ -18,9 +18,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full bg-white text-zinc-900" suppressHydrationWarning>
+    <html lang="en" className="h-full bg-white text-[lab(11_5.92_-30.18)]" suppressHydrationWarning>
       <body
-        className="min-h-full flex flex-col bg-white text-zinc-900 antialiased"
+        className="min-h-full flex flex-col bg-white text-[lab(11_5.92_-30.18)] antialiased"
         suppressHydrationWarning
       >
         <Header />
